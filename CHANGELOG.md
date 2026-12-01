@@ -6,6 +6,10 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Mutation testing runs gomagi instead of gremlins. The packages that compute are mutated whole on every pull request that changes Go code, not only weekly; the run takes about 35 seconds.
+
 ## [0.10.0]
 
 A minor release: `stat -f` from uutils coreutils is read, release archives carry the license texts of the code in jz, and five Go constants that only their own loaders used are no longer exported.
