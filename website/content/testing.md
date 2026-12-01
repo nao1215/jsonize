@@ -38,28 +38,26 @@ Fifteen fuzz targets cover the definition loader, the engine, detection, the con
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) v0.6.0 changes one expression at a time and checks that a test fails. A pull request mutates the lines it changes; every Sunday each package that computes is mutated whole (`mutation.yml`). Run one package with `gremlins unleash --workers 2 ./pkg/engine` from the root.
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and checks that a test fails. Every pull request that changes Go code mutates each package that computes whole, and the lines it changes elsewhere; the same packages are mutated every Sunday (`mutation.yml`). Run them with `gomagi run --workers 4 ./pkg/engine` from the root (`go install github.com/nao1215/gomagi/cmd/gomagi@latest`).
 
-The score is killed / (killed + lived). Mutants no test reaches are counted apart as not covered. The values below are the first full run, and a later run is compared with them rather than with a fixed threshold, since some surviving mutants change nothing observable.
+The score is killed / (killed + lived). Mutants no test reaches are counted apart as not covered. The values below are the first gomagi run, and a later run is compared with them rather than with a fixed threshold, since some surviving mutants change nothing observable. gomagi applies eleven kinds of mutant where gremlins v0.6.0, used before 2026-12-01, applied five, so its scores are lower for the same tests.
 
 <!-- mutation-scores:start -->
-First full run on 2026-11-19 (gremlins v0.6.0, before the generated properties were added):
+First gomagi run on 2026-12-01:
 
-| Package | Killed | Lived | Not covered | Score |
-|---|---|---|---|---|
-| `pkg/convert` | 194 | 35 | 25 | 84.72% |
-| `pkg/definition` | 366 | 57 | 53 | 86.52% |
-| `pkg/engine` | 484 | 79 | 38 | 85.97% |
-| `pkg/jsonutil` | 63 | 3 | 7 | 95.45% |
-| `pkg/registry` | 32 | 14 | 7 | 69.57% |
-| `pkg/selector` | 171 | 38 | 17 | 81.82% |
-| `internal/datafile` | 105 | 21 | 48 | 83.33% |
-| `internal/jsonbuild` | 134 | 32 | 4 | 80.72% |
-| `internal/schema` | 144 | 27 | 38 | 84.21% |
-| `internal/yaml` | 293 | 31 | 77 | 90.43% |
-| all | 1986 | 337 | 314 | 85.49% |
-
-With the generated properties and the boundary tests of `ReadBounded` and the fixtures directory added the same day: `pkg/convert` 85.15%, `pkg/engine` 86.15%, `pkg/jsonutil` 97.01% and `pkg/registry` 84.09%.
+| Package | Killed | Lived | Not covered | Timed out | Score |
+|---|---|---|---|---|---|
+| `pkg/convert` | 245 | 52 | 4 | 0 | 82.49% |
+| `pkg/definition` | 369 | 80 | 19 | 5 | 82.18% |
+| `pkg/engine` | 654 | 112 | 11 | 11 | 85.38% |
+| `pkg/jsonutil` | 78 | 7 | 0 | 3 | 91.76% |
+| `pkg/registry` | 41 | 9 | 7 | 2 | 82.00% |
+| `pkg/selector` | 195 | 53 | 6 | 3 | 78.63% |
+| `internal/datafile` | 164 | 41 | 3 | 6 | 80.00% |
+| `internal/jsonbuild` | 151 | 36 | 4 | 1 | 80.75% |
+| `internal/schema` | 188 | 58 | 10 | 0 | 76.42% |
+| `internal/yaml` | 418 | 65 | 2 | 24 | 86.54% |
+| all | 2503 | 513 | 66 | 55 | 82.99% |
 <!-- mutation-scores:end -->
 
 ## atago end-to-end scenarios
