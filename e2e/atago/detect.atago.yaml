@@ -10,7 +10,7 @@ scenarios:
   - name: GNU df output is identified and typed without any hint
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz
@@ -31,7 +31,7 @@ scenarios:
   - name: a different variant of the same command is told apart by its header
     steps:
       - fixture:
-          file: df-bsd.txt
+          path: df-bsd.txt
           from: "${specdir}/testdata/df-bsd.txt"
       - run:
           command: jz --pretty
@@ -47,7 +47,7 @@ scenarios:
   - name: a different command entirely is identified from the same stdin
     steps:
       - fixture:
-          file: free-h.txt
+          path: free-h.txt
           from: "${specdir}/testdata/free-h.txt"
       - run:
           command: jz
@@ -69,7 +69,7 @@ scenarios:
   - name: a command run twice is read as two tables, not a row of column names
     steps:
       - fixture:
-          file: networks.txt
+          path: networks.txt
           content: |
             NETWORK ID     NAME             DRIVER    SCOPE
             9d34582a8e2c   api_default      bridge    local
@@ -92,7 +92,7 @@ scenarios:
   - name: a composite parser returns one key per part
     steps:
       - fixture:
-          file: w-linux.txt
+          path: w-linux.txt
           from: "${specdir}/testdata/w-linux.txt"
       - run:
           command: jz
@@ -110,7 +110,7 @@ scenarios:
   - name: nested objects and arrays from a single line
     steps:
       - fixture:
-          file: id-selinux.txt
+          path: id-selinux.txt
           from: "${specdir}/testdata/id-selinux.txt"
       - run:
           command: jz
@@ -128,7 +128,7 @@ scenarios:
   - name: input redirected from a file takes the same path as a pipe
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           shell: true
@@ -147,7 +147,7 @@ scenarios:
   - name: naming the parser narrows detection to one command
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --parser df
@@ -160,7 +160,7 @@ scenarios:
   - name: naming the variant pins the definition
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --parser df --variant gnu
@@ -299,7 +299,7 @@ scenarios:
               - { path: "$[0].value", equals: "  padded  " }
               - { path: "$[1].value", equals: x }
       - fixture:
-          file: env0.bin
+          path: env0.bin
           base64: "QT1vbmUKc3RpbGwgQQBCPXR3bwA="
       - run:
           command: jz
@@ -316,7 +316,7 @@ scenarios:
   - name: extract and exclude choose keys, and an unknown key is refused
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --extract filesystem --extract mounted_on --file df-gnu.txt
@@ -370,7 +370,7 @@ scenarios:
   - name: a header block and repeated blocks are read as one object
     steps:
       - fixture:
-          file: ua-query.txt
+          path: ua-query.txt
           from: "${specdir}/testdata/update-alternatives-query.txt"
       - run:
           command: jz --parser update-alternatives --file ua-query.txt
@@ -391,7 +391,7 @@ scenarios:
   - name: a value continued on the next line is joined to it
     steps:
       - fixture:
-          file: dpkg-status.txt
+          path: dpkg-status.txt
           from: "${specdir}/testdata/dpkg-status.txt"
       - run:
           command: jz --parser dpkg --file dpkg-status.txt
@@ -412,7 +412,7 @@ scenarios:
   - name: a parser can be named by the other name of its format
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --parser gdf --file df-gnu.txt
@@ -449,7 +449,7 @@ scenarios:
   - name: --explain reports the definition and leaves the answer alone
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/df-gnu.txt
@@ -517,7 +517,7 @@ scenarios:
   - name: the path of a file names the definition to read it with
     steps:
       - fixture:
-          file: etc/fstab
+          path: etc/fstab
           content: |
             /dev/sda1  /      ext4  defaults          0 1
             UUID=abcd  /boot  vfat  umask=0077        0 2
@@ -543,7 +543,7 @@ scenarios:
       # the text decides on its own terms, so the path can only ever add
       # an answer.
       - fixture:
-          file: etc/passwd
+          path: etc/passwd
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/etc/passwd
@@ -559,7 +559,7 @@ scenarios:
   - name: --raw reports every value as the text it was extracted from
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/df-gnu.txt
@@ -604,7 +604,7 @@ scenarios:
   - name: a duration is reported in seconds
     steps:
       - fixture:
-          file: ps.txt
+          path: ps.txt
           from: "${specdir}/testdata/ps-posix.txt"
       - run:
           command: jz --file ${workdir}/ps.txt
@@ -623,7 +623,7 @@ scenarios:
             json:
               - { path: "$[0].time", equals: "00:04:14" }
       - fixture:
-          file: uptime.txt
+          path: uptime.txt
           content: |
              13:42:13 up 13 days,  4:22,  0 users,  load average: 0.59, 0.70, 0.84
       - run:
@@ -642,7 +642,7 @@ scenarios:
   - name: --assume-year and --assume-zone date what a format leaves out
     steps:
       - fixture:
-          file: who.txt
+          path: who.txt
           content: |
             alice    seat0        Nov  4 13:17 (login screen)
             alice    tty2         Nov  4 13:17 (tty2)
@@ -661,7 +661,7 @@ scenarios:
             json:
               - { path: "$[0].time", equals: "2025-11-04T13:17:00Z" }
       - fixture:
-          file: date.txt
+          path: date.txt
           content: |
             Mon Sep  7 10:02:02 JST 2026
       - run:
@@ -680,7 +680,7 @@ scenarios:
               - { path: "$.timestamp", equals: "2026-09-07T10:02:02+09:00" }
       # An abbreviation that says its own offset needs nothing.
       - fixture:
-          file: date-utc.txt
+          path: date-utc.txt
           content: |
             Mon Sep  7 01:02:02 UTC 2026
       - run:
@@ -693,7 +693,7 @@ scenarios:
       # An assumption no field asks for makes no difference and is not an
       # error; one that cannot be read is.
       - fixture:
-          file: ps.txt
+          path: ps.txt
           from: "${specdir}/testdata/ps-posix.txt"
       - run:
           command: jz --assume-year 2025 --assume-zone JST=+0900 --file ${workdir}/ps.txt
@@ -722,7 +722,7 @@ scenarios:
   - name: lspci -vv is read as a tree of devices and their attributes
     steps:
       - fixture:
-          file: lspci.txt
+          path: lspci.txt
           from: "${specdir}/testdata/lspci-verbose.txt"
       - run:
           command: jz --file ${workdir}/lspci.txt
@@ -760,7 +760,7 @@ scenarios:
   - name: a line that skips a level has no parent
     steps:
       - fixture:
-          file: gap.txt
+          path: gap.txt
           content: |
             a: 1
                 b: 2
@@ -780,7 +780,7 @@ scenarios:
   - name: a continuation under a blank line is refused, not joined
     steps:
       - fixture:
-          file: wrapped.txt
+          path: wrapped.txt
           content: |
             modes: a
 
@@ -823,7 +823,7 @@ scenarios:
   - name: /etc/services and /etc/protocols are read from their paths
     steps:
       - fixture:
-          file: etc/services
+          path: etc/services
           content: |
             tcpmux                1/tcp
             discard               9/tcp sink null
@@ -841,7 +841,7 @@ scenarios:
               - { path: "$[1].aliases", length: 2 }
               - { path: "$[2].aliases", length: 0 }
       - fixture:
-          file: etc/protocols
+          path: etc/protocols
           content: |
             ip     0  IP
             icmp   1  ICMP
@@ -862,7 +862,7 @@ scenarios:
   - name: ping saved on macOS and FreeBSD is read as ping/bsd, timeouts and loss included
     steps:
       - fixture:
-          file: ping-macos.txt
+          path: ping-macos.txt
           from: "${specdir}/testdata/ping-macos-26-timeout.txt"
       - run:
           command: jz --explain --file ping-macos.txt
@@ -883,7 +883,7 @@ scenarios:
               - { path: "$.statistics.round_trip_avg_ms", equals: null }
       # ping6 names no host in its header, only in the summary.
       - fixture:
-          file: ping6.txt
+          path: ping6.txt
           from: "${specdir}/testdata/ping6-macos-14-quiet.txt"
       - run:
           command: jz --file ping6.txt
@@ -899,7 +899,7 @@ scenarios:
               - { path: "$.statistics.round_trip_min_ms", gt: 0 }
       # FreeBSD, with a payload too small for the send time: no times.
       - fixture:
-          file: ping-freebsd.txt
+          path: ping-freebsd.txt
           from: "${specdir}/testdata/ping-freebsd-small.txt"
       - run:
           command: jz --file ping-freebsd.txt
@@ -920,7 +920,7 @@ scenarios:
   - name: stat saved on macOS and FreeBSD is read in both of its formats
     steps:
       - fixture:
-          file: stat-dir.txt
+          path: stat-dir.txt
           from: "${specdir}/testdata/stat-macos-26-dir.txt"
       - run:
           command: jz --file stat-dir.txt
@@ -937,7 +937,7 @@ scenarios:
               - { path: "$[0].modify_time", equals: "Sep 11 12:30:45 2026" }
               - { path: "$[0].device", matches: "^[0-9]+$" }
       - fixture:
-          file: stat-link-space.txt
+          path: stat-link-space.txt
           from: "${specdir}/testdata/stat-macos-26-link-space.txt"
       - run:
           command: jz --file stat-link-space.txt
@@ -951,7 +951,7 @@ scenarios:
               - { path: "$[1].file", equals: with space.txt }
               - { path: "$[1].file_flags", equals: "0" }
       - fixture:
-          file: stat-x.txt
+          path: stat-x.txt
           from: "${specdir}/testdata/stat-x-freebsd-link.txt"
       - run:
           command: jz --file stat-x.txt
@@ -968,7 +968,7 @@ scenarios:
   - name: swapinfo, sockstat, last and w saved on FreeBSD are read on any system
     steps:
       - fixture:
-          file: swapinfo.txt
+          path: swapinfo.txt
           from: "${specdir}/testdata/swapinfo-freebsd.txt"
       - run:
           command: jz --file swapinfo.txt
@@ -981,7 +981,7 @@ scenarios:
               - { path: "$.devices", length: 3 }
               - { path: "$.devices[2].device", equals: Total }
       - fixture:
-          file: sockstat.txt
+          path: sockstat.txt
           from: "${specdir}/testdata/sockstat-freebsd.txt"
       - run:
           command: jz --file sockstat.txt
@@ -994,7 +994,7 @@ scenarios:
               - { path: "$[0].foreign_address", equals: "-> [1497 8]" }
               - { path: "$[8].local_address", equals: "127.0.0.1:7777" }
       - fixture:
-          file: last.txt
+          path: last.txt
           from: "${specdir}/testdata/last-freebsd.txt"
       - run:
           command: jz --file last.txt
@@ -1008,7 +1008,7 @@ scenarios:
               - { path: "$[2].user", equals: boot time }
               - { path: "$[2].still_logged_in", equals: null }
       - fixture:
-          file: w.txt
+          path: w.txt
           from: "${specdir}/testdata/w-freebsd.txt"
       - run:
           command: jz --file w.txt
@@ -1028,7 +1028,7 @@ scenarios:
   - name: HTTP/2 and HTTP/3 headers saved by curl are read on any system
     steps:
       - fixture:
-          file: h2.txt
+          path: h2.txt
           from: "${specdir}/testdata/curl-http2-404.txt"
       - run:
           command: jz --file h2.txt
@@ -1039,7 +1039,7 @@ scenarios:
             equals: |
               [{"status":{"version":"2","code":404,"reason":null},"headers":[{"name":"date","value":"Fri, 11 Sep 2026 12:00:00 GMT"}]}]
       - fixture:
-          file: h3.txt
+          path: h3.txt
           from: "${specdir}/testdata/curl-http3-redirect.txt"
       - run:
           command: jz --file h3.txt
@@ -1059,7 +1059,7 @@ scenarios:
   - name: ls -1 output is read only when ls/names is named
     steps:
       - fixture:
-          file: names.txt
+          path: names.txt
           from: "${specdir}/testdata/ls-names-macos-26.txt"
       - run:
           command: jz --file names.txt
@@ -1086,7 +1086,7 @@ scenarios:
               - { path: "$", length: 10 }
       # Spaces at either end and a line of spaces are names too.
       - fixture:
-          file: odd.txt
+          path: odd.txt
           content: "  \n leading\ntrailing \n-dash\na -> b\n"
       - run:
           command: jz --parser ls --variant names --file odd.txt
@@ -1097,7 +1097,7 @@ scenarios:
               [{"name":"  "},{"name":" leading"},{"name":"trailing "},{"name":"-dash"},{"name":"a -> b"}]
       # Two directories' headings are refused rather than read as names.
       - fixture:
-          file: two-dirs.txt
+          path: two-dirs.txt
           content: "a:\nx\n\nb:\ny\n"
       - run:
           command: jz --parser ls --variant names --file two-dirs.txt
@@ -1107,7 +1107,7 @@ scenarios:
       # ls of an empty directory prints nothing, and with the variant
       # named that is the empty list; guessed, it is no text at all.
       - fixture:
-          file: empty.txt
+          path: empty.txt
           content: ""
       - run:
           command: jz --parser ls --variant names --file empty.txt
@@ -1128,10 +1128,10 @@ scenarios:
   - name: ip address whose first address is past the first twenty lines is not read as ip link
     steps:
       - fixture:
-          file: ip-address.txt
+          path: ip-address.txt
           from: "${specdir}/testdata/ip-address-late-addresses.txt"
       - fixture:
-          file: busybox-ip-address.txt
+          path: busybox-ip-address.txt
           from: "${specdir}/testdata/busybox-ip-address-late-addresses.txt"
       # iproute2 prints the mode in the header for ip link and never for
       # ip address.
@@ -1158,7 +1158,7 @@ scenarios:
   - name: a csv without a header line keeps its first record, numbered or named
     steps:
       - fixture:
-          file: rows.csv
+          path: rows.csv
           content: |
             name,value
             "a, b","say ""hi"""
@@ -1189,7 +1189,7 @@ scenarios:
             equals: |
               [{"name":"a, b","value":"say \"hi\""},{"name":"first\nsecond","value":""}]
       - fixture:
-          file: rows.tsv
+          path: rows.tsv
           content: "1\ta b\t\n2\tc\td\n"
       - run:
           command: jz --parser csv --variant tab-no-header --columns id,word,note --file rows.tsv
@@ -1200,7 +1200,7 @@ scenarios:
               [{"id":"1","word":"a b","note":""},{"id":"2","word":"c","note":"d"}]
       # A row wider than the first record has a value with no column.
       - fixture:
-          file: ragged.csv
+          path: ragged.csv
           content: "1,2\n3,4,5\n"
       - run:
           command: jz --parser csv --variant comma-no-header --file ragged.csv
@@ -1215,7 +1215,7 @@ scenarios:
   - name: kubectl get pods is read with its ready count and restarts split
     steps:
       - fixture:
-          file: kubectl-pods.txt
+          path: kubectl-pods.txt
           from: "${specdir}/testdata/kubectl-pods-kube-system.txt"
       - run:
           command: jz --explain --file kubectl-pods.txt
@@ -1236,7 +1236,7 @@ scenarios:
   - name: go test result lines are read with the elapsed time as a number
     steps:
       - fixture:
-          file: go-test.txt
+          path: go-test.txt
           from: "${specdir}/testdata/go-test-three-packages.txt"
       - run:
           command: jz --file go-test.txt
@@ -1255,7 +1255,7 @@ scenarios:
   - name: gzip -l is read with exact sizes as numbers and the ratio as printed
     steps:
       - fixture:
-          file: gzip-l.txt
+          path: gzip-l.txt
           from: "${specdir}/testdata/gzip-list-one.txt"
       - run:
           command: jz --file gzip-l.txt
@@ -1272,7 +1272,7 @@ scenarios:
   - name: eza -l is read with its quoted names unquoted and its sizes as printed
     steps:
       - fixture:
-          file: eza.txt
+          path: eza.txt
           from: "${specdir}/testdata/eza-long.txt"
       - run:
           command: jz --explain --file eza.txt
@@ -1292,7 +1292,7 @@ scenarios:
   - name: cargo tree is a tree whose nodes carry the dependency's source
     steps:
       - fixture:
-          file: cargo-tree.txt
+          path: cargo-tree.txt
           from: "${specdir}/testdata/cargo-tree-path-dependency.txt"
       - run:
           command: jz --file cargo-tree.txt
@@ -1312,7 +1312,7 @@ scenarios:
   - name: systemd-cgls keeps processes padded after the branch under their group
     steps:
       - fixture:
-          file: cgls.txt
+          path: cgls.txt
           from: "${specdir}/testdata/systemd-cgls-padded-pids.txt"
       - run:
           command: jz --file cgls.txt
@@ -1335,7 +1335,7 @@ scenarios:
   - name: whoami /groups from Windows and vm_stat from macOS are read on any system
     steps:
       - fixture:
-          file: groups.txt
+          path: groups.txt
           from: "${specdir}/testdata/whoami-groups-windows-server-2025.txt"
       - run:
           command: jz --explain --file groups.txt
@@ -1354,7 +1354,7 @@ scenarios:
           exit_code: 4
           stdout: {empty: true}
       - fixture:
-          file: vm_stat.txt
+          path: vm_stat.txt
           from: "${specdir}/testdata/vm-stat-macos-26.txt"
       - run:
           command: jz --explain --file vm_stat.txt
@@ -1373,7 +1373,7 @@ scenarios:
   - name: exiftool tells its plain and grouped forms apart
     steps:
       - fixture:
-          file: exif.txt
+          path: exif.txt
           from: "${specdir}/../../registry/parsers/exiftool/default/testdata/png-13.txt"
       - run:
           command: jz --explain
@@ -1387,7 +1387,7 @@ scenarios:
               - { path: "$['File Name']", equals: debian-logo.png }
               - { path: "$['MIME Type']", equals: image/png }
       - fixture:
-          file: exif-g.txt
+          path: exif-g.txt
           from: "${specdir}/../../registry/parsers/exiftool/groups/testdata/png-13.txt"
       - run:
           command: jz --explain
@@ -1412,7 +1412,7 @@ scenarios:
   - name: ImageMagick identify is one record per image, with its numbers typed
     steps:
       - fixture:
-          file: identify.txt
+          path: identify.txt
           from: "${specdir}/../../registry/parsers/identify/default/testdata/images-7.txt"
       - run:
           command: jz --explain
@@ -1435,7 +1435,7 @@ scenarios:
   - name: pkg-config --list-all is read when named and not by detection
     steps:
       - fixture:
-          file: pkgconfig.txt
+          path: pkgconfig.txt
           from: "${specdir}/../../registry/parsers/pkg-config/list/testdata/list-all-1.txt"
       - run:
           command: jz
@@ -1460,7 +1460,7 @@ scenarios:
   - name: apt-config dump keeps every element of a list in the order printed
     steps:
       - fixture:
-          file: aptconfig.txt
+          path: aptconfig.txt
           from: "${specdir}/../../registry/parsers/apt-config/dump/testdata/dump.txt"
       - run:
           command: jz --explain
@@ -1479,7 +1479,7 @@ scenarios:
   - name: gpgconf lists its directories as one object and its components as records
     steps:
       - fixture:
-          file: dirs.txt
+          path: dirs.txt
           from: "${specdir}/../../registry/parsers/gpgconf/list-dirs/testdata/gnupg-2.4.txt"
       - run:
           command: jz
@@ -1490,7 +1490,7 @@ scenarios:
             json:
               - { path: "$.homedir", equals: /home/alice/.gnupg }
       - fixture:
-          file: components.txt
+          path: components.txt
           from: "${specdir}/../../registry/parsers/gpgconf/list-components/testdata/gnupg-2.4.txt"
       - run:
           command: jz
@@ -1511,7 +1511,7 @@ scenarios:
   - name: gsettings keeps a value as the GVariant text it printed
     steps:
       - fixture:
-          file: gsettings.txt
+          path: gsettings.txt
           from: "${specdir}/../../registry/parsers/gsettings/list-recursively/testdata/interface.txt"
       - run:
           command: jz
@@ -1526,7 +1526,7 @@ scenarios:
   - name: pwdx is read only when named, and a path keeps its spaces
     steps:
       - fixture:
-          file: pwdx.txt
+          path: pwdx.txt
           from: "${specdir}/../../registry/parsers/pwdx/default/testdata/two.txt"
       - run:
           command: jz
@@ -1547,7 +1547,7 @@ scenarios:
   - name: systemd-delta without its diffs is one record per file
     steps:
       - fixture:
-          file: delta.txt
+          path: delta.txt
           from: "${specdir}/../../registry/parsers/systemd-delta/no-diff/testdata/unchanged.txt"
       - run:
           command: jz
@@ -1560,7 +1560,7 @@ scenarios:
               - { path: "$[0].kind", equals: UNCHANGED }
               - { path: "$[0].target", equals: null }
       - fixture:
-          file: delta-diff.txt
+          path: delta-diff.txt
           from: "${specdir}/../../registry/parsers/systemd-delta/no-diff/testdata/refuses-diff.txt"
       - run:
           command: jz --parser systemd-delta
@@ -1572,7 +1572,7 @@ scenarios:
   - name: avahi-browse -p says whether a service appeared or was resolved
     steps:
       - fixture:
-          file: avahi.txt
+          path: avahi.txt
           from: "${specdir}/../../registry/parsers/avahi-browse/parsable/testdata/resolve.txt"
       - run:
           command: jz
@@ -1590,7 +1590,7 @@ scenarios:
   - name: fc-match lists the fonts it would try, best first
     steps:
       - fixture:
-          file: fonts.txt
+          path: fonts.txt
           from: "${specdir}/../../registry/parsers/fc-match/default/testdata/all-sans.txt"
       - run:
           command: jz --explain
@@ -1607,7 +1607,7 @@ scenarios:
   - name: git diff --name-status gives a rename both its paths and its score
     steps:
       - fixture:
-          file: names.txt
+          path: names.txt
           from: "${specdir}/../../registry/parsers/git/diff-name-status/testdata/copies.txt"
       - run:
           command: jz --parser git
@@ -1625,7 +1625,7 @@ scenarios:
   - name: git reflog splits the selector and ends the action at the first colon
     steps:
       - fixture:
-          file: reflog.txt
+          path: reflog.txt
           from: "${specdir}/../../registry/parsers/git/reflog/testdata/head.txt"
       - run:
           command: jz
@@ -1642,7 +1642,7 @@ scenarios:
   - name: git cherry reads its sign as whether upstream has the change
     steps:
       - fixture:
-          file: cherry.txt
+          path: cherry.txt
           from: "${specdir}/../../registry/parsers/git/cherry/testdata/verbose.txt"
       - run:
           command: jz
@@ -1658,7 +1658,7 @@ scenarios:
   - name: gio mime keeps a list it says is empty as an empty list
     steps:
       - fixture:
-          file: mime.txt
+          path: mime.txt
           from: "${specdir}/../../registry/parsers/gio/mime/testdata/no-recommended.txt"
       - run:
           command: jz
@@ -1674,7 +1674,7 @@ scenarios:
   - name: systemd-analyze timespan, timestamp and calendar are one object per argument
     steps:
       - fixture:
-          file: timespan.txt
+          path: timespan.txt
           from: "${specdir}/../../registry/parsers/systemd-analyze/timespan/testdata/three.txt"
       - run:
           command: jz
@@ -1686,7 +1686,7 @@ scenarios:
               - { path: "$[0].us", equals: 5400000000 }
               - { path: "$[2].Human", equals: 100ms }
       - fixture:
-          file: calendar.txt
+          path: calendar.txt
           from: "${specdir}/../../registry/parsers/systemd-analyze/calendar/testdata/utc.txt"
       - run:
           command: jz
@@ -1698,7 +1698,7 @@ scenarios:
               - { path: "$[1]['Normalized form']", equals: "Mon *-*-* 09:00:00" }
               - { path: "$[2]['Next elapse']", equals: never }
       - fixture:
-          file: iterations.txt
+          path: iterations.txt
           from: "${specdir}/../../registry/parsers/systemd-analyze/calendar/testdata/refuses-iterations.txt"
       - run:
           command: jz --parser systemd-analyze --variant calendar
@@ -1710,7 +1710,7 @@ scenarios:
   - name: resolvectl dns and domain are a list of values per link
     steps:
       - fixture:
-          file: domain.txt
+          path: domain.txt
           from: "${specdir}/../../registry/parsers/resolvectl/per-link/testdata/domain.txt"
       - run:
           command: jz
@@ -1726,7 +1726,7 @@ scenarios:
   - name: ipcs -l is a record per resource, and a limit past 64 bits keeps its digits
     steps:
       - fixture:
-          file: limits.txt
+          path: limits.txt
           from: "${specdir}/../../registry/parsers/ipcs/limits/testdata/util-linux-2.41.txt"
       - run:
           command: jz
@@ -1745,7 +1745,7 @@ scenarios:
   - name: sum is told from cksum by its padding
     steps:
       - fixture:
-          file: sum.txt
+          path: sum.txt
           from: "${specdir}/../../registry/parsers/sum/bsd/testdata/two-files.txt"
       - run:
           command: jz --explain
@@ -1762,7 +1762,7 @@ scenarios:
   - name: sar -d is a row per device per sample
     steps:
       - fixture:
-          file: sar-d.txt
+          path: sar-d.txt
           from: "${specdir}/../../registry/parsers/sar/disk/testdata/two-intervals.txt"
       - run:
           command: jz
@@ -1778,7 +1778,7 @@ scenarios:
   - name: readelf -S -W and -d, and size -A, read the sections of an ELF file
     steps:
       - fixture:
-          file: sections.txt
+          path: sections.txt
           from: "${specdir}/../../registry/parsers/readelf/sections-wide/testdata/cat.txt"
       - run:
           command: jz --parser readelf
@@ -1792,7 +1792,7 @@ scenarios:
               - { path: "$.sections[1].name", equals: .note.gnu.build-id }
               - { path: "$.sections[1].align", equals: 4 }
       - fixture:
-          file: static.txt
+          path: static.txt
           from: "${specdir}/../../registry/parsers/readelf/dynamic/testdata/static.txt"
       - run:
           command: jz --parser readelf
@@ -1802,7 +1802,7 @@ scenarios:
           stdout:
             equals: '{"section":{"offset":null,"count":null},"entries":[]}'
       - fixture:
-          file: size.txt
+          path: size.txt
           from: "${specdir}/../../registry/parsers/size/sysv/testdata/two-files.txt"
       - run:
           command: jz
@@ -1817,7 +1817,7 @@ scenarios:
   - name: rustc -vV and cargo -vV split the version line from the details
     steps:
       - fixture:
-          file: cargo.txt
+          path: cargo.txt
           from: "${specdir}/../../registry/parsers/cargo/verbose-version/testdata/1-92.txt"
       - run:
           command: jz --explain
@@ -1834,7 +1834,7 @@ scenarios:
   - name: BusyBox top tells a virtual size from the percentage it runs into
     steps:
       - fixture:
-          file: bbtop.txt
+          path: bbtop.txt
           from: "${specdir}/../../registry/parsers/top/busybox/testdata/busybox-1.37.txt"
       - run:
           command: jz --explain
@@ -1853,7 +1853,7 @@ scenarios:
   - name: top -b is a record per iteration
     steps:
       - fixture:
-          file: top.txt
+          path: top.txt
           from: "${specdir}/../../registry/parsers/top/linux/testdata/two-iterations.txt"
       - run:
           command: jz --explain
@@ -1873,7 +1873,7 @@ scenarios:
   - name: sar -u ALL is not read as mpstat, whose columns come in another order
     steps:
       - fixture:
-          file: sar-u-all.txt
+          path: sar-u-all.txt
           from: "${specdir}/../../registry/parsers/sar/cpu-all/testdata/two-intervals.txt"
       - run:
           command: jz --explain
@@ -1889,7 +1889,7 @@ scenarios:
           exit_code: 4
           stdout: {empty: true}
       - fixture:
-          file: sar-tcp.txt
+          path: sar-tcp.txt
           from: "${specdir}/../../registry/parsers/sar/tcp/testdata/two-intervals.txt"
       - run:
           command: jz
@@ -1904,7 +1904,7 @@ scenarios:
   - name: iostat -s and pidstat -U are read with their own columns typed
     steps:
       - fixture:
-          file: iostat-xs.txt
+          path: iostat-xs.txt
           from: "${specdir}/../../registry/parsers/iostat/linux/testdata/extended-short.txt"
       - run:
           command: jz
@@ -1916,7 +1916,7 @@ scenarios:
               - { path: "$[0].devices[3].kb_s", equals: 1185.5 }
               - { path: "$[0].devices[3].util_percent", equals: 1.1 }
       - fixture:
-          file: pidstat-u.txt
+          path: pidstat-u.txt
           from: "${specdir}/../../registry/parsers/pidstat/user/testdata/two-intervals.txt"
       - run:
           command: jz --explain
@@ -1932,7 +1932,7 @@ scenarios:
   - name: iostat -x -d is a record per sample without the CPU table
     steps:
       - fixture:
-          file: iostat-xd.txt
+          path: iostat-xd.txt
           from: "${specdir}/../../registry/parsers/iostat/extended-device/testdata/two-samples.txt"
       - run:
           command: jz --explain
@@ -1949,7 +1949,7 @@ scenarios:
   - name: vmstat -p is a record of a partition's counters per interval
     steps:
       - fixture:
-          file: vmstat-p.txt
+          path: vmstat-p.txt
           from: "${specdir}/../../registry/parsers/vmstat/linux-partition/testdata/three-samples.txt"
       - run:
           command: jz
@@ -1964,7 +1964,7 @@ scenarios:
   - name: ethtool -g, ip route get and iw reg get read network settings
     steps:
       - fixture:
-          file: ring.txt
+          path: ring.txt
           from: "${specdir}/../../registry/parsers/ethtool/ring/testdata/r8169.txt"
       - run:
           command: jz
@@ -1976,7 +1976,7 @@ scenarios:
               - { path: "$.maximums.RX", equals: 256 }
               - { path: "$.current['RX Mini']", equals: null }
       - fixture:
-          file: route-get.txt
+          path: route-get.txt
           from: "${specdir}/../../registry/parsers/ip/route-get/testdata/ipv4.txt"
       - run:
           command: jz --parser ip --variant route-get
@@ -1988,7 +1988,7 @@ scenarios:
               - { path: "$[0].via", equals: 192.0.2.1 }
               - { path: "$[1].type", equals: local }
       - fixture:
-          file: reg.txt
+          path: reg.txt
           from: "${specdir}/../../registry/parsers/iw/reg-get/testdata/jp.txt"
       - run:
           command: jz
@@ -2003,7 +2003,7 @@ scenarios:
   - name: pmap -x is a record per process with its mappings and totals
     steps:
       - fixture:
-          file: pmap.txt
+          path: pmap.txt
           from: "${specdir}/../../registry/parsers/pmap/extended/testdata/sleep.txt"
       - run:
           command: jz --explain
@@ -2021,7 +2021,7 @@ scenarios:
   - name: getent ahosts leaves the name out where getent does
     steps:
       - fixture:
-          file: ahosts.txt
+          path: ahosts.txt
           from: "${specdir}/../../registry/parsers/getent/ahosts/testdata/localhost.txt"
       - run:
           command: jz
@@ -2037,7 +2037,7 @@ scenarios:
   - name: /proc/PID/maps and /proc/net/if_inet6 are read by path and by their text
     steps:
       - fixture:
-          file: proc/self/maps
+          path: proc/self/maps
           from: "${specdir}/../../registry/parsers/proc/self-maps/testdata/sleep.txt"
       - run:
           command: jz --explain --file ${workdir}/proc/self/maps
@@ -2049,7 +2049,7 @@ scenarios:
             json:
               - { path: "$[0].inode", equals: 28967061 }
       - fixture:
-          file: proc/net/if_inet6
+          path: proc/net/if_inet6
           from: "${specdir}/../../registry/parsers/proc/net-if-inet6/testdata/linux-7.0.txt"
       - run:
           command: jz --file ${workdir}/proc/net/if_inet6
@@ -2063,7 +2063,7 @@ scenarios:
   - name: apt-cache show and the snap listings are read with their counts typed
     steps:
       - fixture:
-          file: apt-cache-show.txt
+          path: apt-cache-show.txt
           from: "${specdir}/../../registry/parsers/apt-cache/show/testdata/jq-two-versions.txt"
       - run:
           command: jz --explain
@@ -2077,7 +2077,7 @@ scenarios:
               - { path: "$", length: 2 }
               - { path: "$[0].fields.Size", equals: 72432 }
       - fixture:
-          file: snap-version.txt
+          path: snap-version.txt
           from: "${specdir}/../../registry/parsers/snap/version/testdata/snapd-2.76.txt"
       - run:
           command: jz
@@ -2092,7 +2092,7 @@ scenarios:
   - name: git branch, status -sb and worktree list --porcelain are read when git is named
     steps:
       - fixture:
-          file: branch.txt
+          path: branch.txt
           from: "${specdir}/../../registry/parsers/git/branch/testdata/worktrees.txt"
       - run:
           command: jz --parser git
@@ -2105,7 +2105,7 @@ scenarios:
               - { path: "$[2].current", equals: true }
               - { path: "$[2].name", equals: main }
       - fixture:
-          file: status-sb.txt
+          path: status-sb.txt
           from: "${specdir}/../../registry/parsers/git/status-short-branch/testdata/ahead.txt"
       - run:
           command: jz --parser git
@@ -2118,7 +2118,7 @@ scenarios:
               - { path: "$.branch.ahead", equals: 1 }
               - { path: "$.entries[1].path", equals: new.txt }
       - fixture:
-          file: worktrees.txt
+          path: worktrees.txt
           from: "${specdir}/../../registry/parsers/git/worktree-porcelain/testdata/locked-detached.txt"
       - run:
           command: jz --parser git
@@ -2133,7 +2133,7 @@ scenarios:
   - name: go tool cover -func is detected, and git status --porcelain=v2 is read when git is named
     steps:
       - fixture:
-          file: cover.txt
+          path: cover.txt
           from: "${specdir}/../../registry/parsers/go/tool-cover-func/testdata/zero-coverage.txt"
       - run:
           command: jz
@@ -2146,7 +2146,7 @@ scenarios:
               - { path: "$.functions[3].coverage", equals: 0 }
               - { path: "$.total.coverage", equals: 91.5 }
       - fixture:
-          file: status-v2.txt
+          path: status-v2.txt
           from: "${specdir}/../../registry/parsers/git/status-porcelain-v2/testdata/branch-ignored.txt"
       - run:
           command: jz --parser git
@@ -2163,7 +2163,7 @@ scenarios:
   - name: git log --numstat and --name-only are read when git is named, and a patch is refused
     steps:
       - fixture:
-          file: numstat.txt
+          path: numstat.txt
           from: "${specdir}/../../registry/parsers/git/log-numstat/testdata/history.txt"
       - run:
           command: jz --parser git
@@ -2175,7 +2175,7 @@ scenarios:
               - { path: "$[1].files[0].deleted", equals: 3 }
               - { path: "$[3].files[0].added", equals: null }
       - fixture:
-          file: name-only.txt
+          path: name-only.txt
           from: "${specdir}/../../registry/parsers/git/log-name-only/testdata/history.txt"
       - run:
           command: jz --parser git
@@ -2186,7 +2186,7 @@ scenarios:
             json:
               - { path: "$[3].files[1].path", equals: new-name.txt }
       - fixture:
-          file: patch.txt
+          path: patch.txt
           from: "${specdir}/../../registry/testdata/decoys/git-log-patch.txt"
       - run:
           command: jz --parser git
@@ -2198,7 +2198,7 @@ scenarios:
   - name: git config --show-origin, git diff --shortstat and npm ls -g are read
     steps:
       - fixture:
-          file: config.txt
+          path: config.txt
           from: "${specdir}/../../registry/parsers/git/config-list-origin/testdata/origin-and-scope.txt"
       - run:
           command: jz
@@ -2212,7 +2212,7 @@ scenarios:
               - { path: "$[12].origin_type", equals: command line }
               - { path: "$[12].origin", equals: null }
       - fixture:
-          file: shortstat.txt
+          path: shortstat.txt
           from: "${specdir}/../../registry/parsers/git/diff-shortstat/testdata/changes.txt"
       - run:
           command: jz
@@ -2224,7 +2224,7 @@ scenarios:
               - { path: "$.files_changed", equals: 3 }
               - { path: "$.deletions", equals: 3 }
       - fixture:
-          file: npm-global.txt
+          path: npm-global.txt
           from: "${specdir}/../../registry/parsers/npm/ls/testdata/global.txt"
       - run:
           command: jz --parser npm
@@ -2239,7 +2239,7 @@ scenarios:
   - name: pdfinfo, pdffonts, pdfimages -list and trust list are detected
     steps:
       - fixture:
-          file: pdfinfo.txt
+          path: pdfinfo.txt
           from: "${specdir}/../../registry/parsers/pdfinfo/poppler/testdata/latex.txt"
       - run:
           command: jz
@@ -2252,7 +2252,7 @@ scenarios:
               - { path: "$.Title", equals: null }
               - { path: "$.Encrypted", equals: "no" }
       - fixture:
-          file: pdffonts.txt
+          path: pdffonts.txt
           from: "${specdir}/../../registry/parsers/pdffonts/poppler/testdata/not-embedded.txt"
       - run:
           command: jz
@@ -2264,7 +2264,7 @@ scenarios:
               - { path: "$[0].name", equals: Helvetica }
               - { path: "$[0].embedded", equals: false }
       - fixture:
-          file: pdfimages.txt
+          path: pdfimages.txt
           from: "${specdir}/../../registry/parsers/pdfimages/list/testdata/two-images.txt"
       - run:
           command: jz
@@ -2276,7 +2276,7 @@ scenarios:
               - { path: "$[1].color", equals: gray }
               - { path: "$[1].ratio", equals: 20 }
       - fixture:
-          file: trust.txt
+          path: trust.txt
           from: "${specdir}/../../registry/parsers/trust/list/testdata/unicode-label.txt"
       - run:
           command: jz
@@ -2291,7 +2291,7 @@ scenarios:
   - name: dpkg-deb -I and dpkg-divert --list are detected
     steps:
       - fixture:
-          file: deb-info.txt
+          path: deb-info.txt
           from: "${specdir}/../../registry/parsers/dpkg-deb/info/testdata/maintainer-scripts.txt"
       - run:
           command: jz
@@ -2305,7 +2305,7 @@ scenarios:
               - { path: "$.members[0].interpreter", equals: "#!/bin/sh" }
               - { path: "$.control.Package", equals: tzdata }
       - fixture:
-          file: divert.txt
+          path: divert.txt
           from: "${specdir}/../../registry/parsers/dpkg-divert/list/testdata/ubuntu.txt"
       - run:
           command: jz
@@ -2320,7 +2320,7 @@ scenarios:
   - name: gpg -k is read when gpg is named, with each key's user IDs and subkeys
     steps:
       - fixture:
-          file: keys.txt
+          path: keys.txt
           from: "${specdir}/../../registry/parsers/gpg/list-keys/testdata/subkey-fingerprints.txt"
       - run:
           command: jz --parser gpg
@@ -2337,7 +2337,7 @@ scenarios:
   - name: numactl --show is detected, with its lists as numbers
     steps:
       - fixture:
-          file: numactl.txt
+          path: numactl.txt
           from: "${specdir}/../../registry/parsers/numactl/show/testdata/interleave.txt"
       - run:
           command: jz
@@ -2353,7 +2353,7 @@ scenarios:
   - name: resolvectl query is read when resolvectl is named
     steps:
       - fixture:
-          file: query.txt
+          path: query.txt
           from: "${specdir}/../../registry/parsers/resolvectl/query/testdata/reverse.txt"
       - run:
           command: jz --parser resolvectl
@@ -2369,7 +2369,7 @@ scenarios:
   - name: dumpe2fs -h is read when dumpe2fs is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/dumpe2fs/superblock/testdata/ext4-journal.txt"
       - run:
           command: jz --parser dumpe2fs
@@ -2385,7 +2385,7 @@ scenarios:
   - name: tune2fs -l is read when tune2fs is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/tune2fs/superblock/testdata/ext4-journal.txt"
       - run:
           command: jz --parser tune2fs
@@ -2400,7 +2400,7 @@ scenarios:
   - name: e2freefrag is read when e2freefrag is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/e2freefrag/linux/testdata/fragmented.txt"
       - run:
           command: jz --parser e2freefrag
@@ -2416,7 +2416,7 @@ scenarios:
   - name: wipefs is read when wipefs is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/wipefs/linux/testdata/label-and-no-label.txt"
       - run:
           command: jz --parser wipefs
@@ -2432,7 +2432,7 @@ scenarios:
   - name: wipefs --all is read when wipefs is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/wipefs/erase/testdata/force.txt"
       - run:
           command: jz --parser wipefs
@@ -2448,7 +2448,7 @@ scenarios:
   - name: partx --show is read when partx is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/partx/show/testdata/dos-logical.txt"
       - run:
           command: jz --parser partx
@@ -2464,7 +2464,7 @@ scenarios:
   - name: partx --show -b is read when partx is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/partx/bytes/testdata/gpt.txt"
       - run:
           command: jz --parser partx
@@ -2479,7 +2479,7 @@ scenarios:
   - name: gdisk -l is read when gdisk is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/gdisk/list/testdata/gpt.txt"
       - run:
           command: jz --parser gdisk
@@ -2495,7 +2495,7 @@ scenarios:
   - name: sgdisk -p is read when sgdisk is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/sgdisk/print/testdata/no-partition-table.txt"
       - run:
           command: jz --parser sgdisk
@@ -2511,7 +2511,7 @@ scenarios:
   - name: filefrag -v is read when filefrag is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/filefrag/verbose/testdata/no-fiemap.txt"
       - run:
           command: jz --parser filefrag
@@ -2527,7 +2527,7 @@ scenarios:
   - name: fincore is read when fincore is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/fincore/linux/testdata/name-with-spaces.txt"
       - run:
           command: jz --parser fincore
@@ -2543,7 +2543,7 @@ scenarios:
   - name: fincore -b is read when fincore is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/fincore/bytes/testdata/files.txt"
       - run:
           command: jz --parser fincore
@@ -2559,7 +2559,7 @@ scenarios:
   - name: diffstat is read when diffstat is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/diffstat/default/testdata/commit.txt"
       - run:
           command: jz --parser diffstat
@@ -2575,7 +2575,7 @@ scenarios:
   - name: gocyclo is read when gocyclo is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/gocyclo/default/testdata/over-avg.txt"
       - run:
           command: jz --parser gocyclo
@@ -2591,7 +2591,7 @@ scenarios:
   - name: exif is read when exif is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/exif/default/testdata/camera-tags.txt"
       - run:
           command: jz --parser exif
@@ -2607,7 +2607,7 @@ scenarios:
   - name: isoinfo -d is read when isoinfo is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/isoinfo/volume-descriptor/testdata/el-torito.txt"
       - run:
           command: jz --parser isoinfo
@@ -2622,7 +2622,7 @@ scenarios:
   - name: cmp -b is read when cmp is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/cmp/posix/testdata/print-bytes.txt"
       - run:
           command: jz --parser cmp
@@ -2638,7 +2638,7 @@ scenarios:
   - name: cloud-init status --long is read when cloud-init is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/cloud-init/status-long/testdata/degraded.txt"
       - run:
           command: jz --parser cloud-init
@@ -2653,7 +2653,7 @@ scenarios:
   - name: pro status --all is read when pro is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/pro/status-unattached/testdata/all.txt"
       - run:
           command: jz --parser pro
@@ -2669,7 +2669,7 @@ scenarios:
   - name: oomctl is read when oomctl is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/oomctl/dump/testdata/swap-and-two-cgroups.txt"
       - run:
           command: jz --parser oomctl
@@ -2684,7 +2684,7 @@ scenarios:
   - name: pinky is read when pinky is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/pinky/short/testdata/uutils-utmp.txt"
       - run:
           command: jz --parser pinky
@@ -2700,7 +2700,7 @@ scenarios:
   - name: pinky with ISO times is read when pinky is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/pinky/short-iso/testdata/gnu-sessions.txt"
       - run:
           command: jz --parser pinky
@@ -2716,7 +2716,7 @@ scenarios:
   - name: pinky -l is read when pinky is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/pinky/long/testdata/gnu-three-users.txt"
       - run:
           command: jz --parser pinky
@@ -2732,7 +2732,7 @@ scenarios:
   - name: stty -a is read when stty is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/stty/linux/testdata/gnu-all-raw-split-speed.txt"
       - run:
           command: jz --parser stty
@@ -2748,7 +2748,7 @@ scenarios:
   - name: setxkbmap -query is read when setxkbmap is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/setxkbmap/query/testdata/two-layouts-options.txt"
       - run:
           command: jz --parser setxkbmap
@@ -2764,7 +2764,7 @@ scenarios:
   - name: udisksctl status is read when udisksctl is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/udisksctl/status/testdata/two-nvme.txt"
       - run:
           command: jz --parser udisksctl
@@ -2779,7 +2779,7 @@ scenarios:
   - name: lpstat -p is read when lpstat is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/lpstat/printers/testdata/printing-with-reasons.txt"
       - run:
           command: jz --parser lpstat
@@ -2795,7 +2795,7 @@ scenarios:
   - name: lpstat -v is read when lpstat is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/lpstat/devices/testdata/three-printers.txt"
       - run:
           command: jz --parser lpstat
@@ -2810,7 +2810,7 @@ scenarios:
   - name: lpstat -t is read when lpstat is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/lpstat/status/testdata/class-printing-rejecting.txt"
       - run:
           command: jz --parser lpstat
@@ -2825,7 +2825,7 @@ scenarios:
   - name: cpupower frequency-info is read when cpupower is named
     steps:
       - fixture:
-          file: out.txt
+          path: out.txt
           from: "${specdir}/../../registry/parsers/cpupower/frequency-info/testdata/two-cpus.txt"
       - run:
           command: jz --parser cpupower
@@ -2840,7 +2840,7 @@ scenarios:
   - name: rsync --stats is detected, and the -v and -h forms are refused
     steps:
       - fixture:
-          file: stats.txt
+          path: stats.txt
           from: "${specdir}/../../registry/parsers/rsync/stats/testdata/deletions.txt"
       - run:
           command: jz
@@ -2856,7 +2856,7 @@ scenarios:
       # -v prints the file list first and -h rounds the sizes; neither is
       # read, and naming the parser does not change that.
       - fixture:
-          file: verbose.txt
+          path: verbose.txt
           from: "${specdir}/../../registry/parsers/rsync/stats/testdata/verbose.txt"
       - run:
           command: jz --parser rsync
@@ -2865,7 +2865,7 @@ scenarios:
           exit_code: 4
           stdout: {empty: true}
       - fixture:
-          file: human.txt
+          path: human.txt
           from: "${specdir}/../../registry/parsers/rsync/stats/testdata/human.txt"
       - run:
           command: jz --parser rsync
@@ -2879,7 +2879,7 @@ scenarios:
   - name: usb-devices is read as devices holding their interfaces and endpoints
     steps:
       - fixture:
-          file: usb-devices.txt
+          path: usb-devices.txt
           from: "${specdir}/testdata/usb-devices-one-device.txt"
       - run:
           command: jz --file usb-devices.txt
@@ -2897,7 +2897,7 @@ scenarios:
   - name: glxinfo -B keeps every section a driver prints
     steps:
       - fixture:
-          file: glxinfo.txt
+          path: glxinfo.txt
           from: "${specdir}/testdata/glxinfo-brief-llvmpipe.txt"
       - run:
           command: jz --file glxinfo.txt
@@ -2915,7 +2915,7 @@ scenarios:
   - name: pw-cli ls is read as one record per PipeWire object
     steps:
       - fixture:
-          file: pw.txt
+          path: pw.txt
           from: "${specdir}/testdata/pw-cli-ls-link.txt"
       - run:
           command: jz --file pw.txt
@@ -2931,7 +2931,7 @@ scenarios:
   - name: xprop keeps a property it could not find as a record with its error
     steps:
       - fixture:
-          file: xprop.txt
+          path: xprop.txt
           from: "${specdir}/testdata/xprop-named.txt"
       - run:
           command: jz --file xprop.txt

@@ -10,7 +10,7 @@ scenarios:
   - name: /etc/passwd is not read as /etc/group
     steps:
       - fixture:
-          file: passwd.txt
+          path: passwd.txt
           from: "${specdir}/testdata/decoys/passwd.txt"
       # group has four colon separated fields, passwd has seven. Read as a
       # group the shell would end up in the member list.
@@ -49,7 +49,7 @@ scenarios:
   - name: the clock in BSD uptime output is not an IPv6 address
     steps:
       - fixture:
-          file: uptime-bsd.txt
+          path: uptime-bsd.txt
           from: "${specdir}/testdata/decoys/uptime-bsd.txt"
       # "12:34  up 3 days" has the shape of an address followed by names.
       - run:
@@ -74,7 +74,7 @@ scenarios:
   - name: /etc/os-release is not read as environment variables
     steps:
       - fixture:
-          file: os-release.txt
+          path: os-release.txt
           from: "${specdir}/testdata/decoys/os-release.txt"
       # Read as env the shell quotes stay inside the values.
       - run:
@@ -102,7 +102,7 @@ scenarios:
   - name: blkid output is not read as file(1) descriptions
     steps:
       - fixture:
-          file: blkid.txt
+          path: blkid.txt
           from: "${specdir}/testdata/decoys/blkid.txt"
       # Both are "NAME: rest of the line".
       - run:
@@ -129,7 +129,7 @@ scenarios:
   - name: dmesg lines are not read as a journal timed from the boot
     steps:
       - fixture:
-          file: dmesg.txt
+          path: dmesg.txt
           from: "${specdir}/testdata/decoys/dmesg-grep-usb.txt"
       - run:
           command: jz --file dmesg.txt
@@ -149,7 +149,7 @@ scenarios:
   - name: ip -brief link is not read as ip -brief address
     steps:
       - fixture:
-          file: ip-br-link.txt
+          path: ip-br-link.txt
           from: "${specdir}/testdata/decoys/ip-br-link.txt"
       # The first two columns are the same; the third is a MAC address,
       # which would land in the address list.
@@ -182,7 +182,7 @@ scenarios:
   - name: a user crontab is not read as a system one
     steps:
       - fixture:
-          file: user-crontab.txt
+          path: user-crontab.txt
           from: "${specdir}/testdata/decoys/user-crontab.txt"
       - run:
           command: jz --parser etc --variant crontab --file user-crontab.txt
@@ -202,7 +202,7 @@ scenarios:
   - name: a line printed after lspci -v is not read as a device
     steps:
       - fixture:
-          file: lspci-v-then-prose.txt
+          path: lspci-v-then-prose.txt
           from: "${specdir}/testdata/decoys/lspci-v-then-prose.txt"
       - run:
           command: jz --file lspci-v-then-prose.txt
@@ -222,7 +222,7 @@ scenarios:
   - name: a shell prompt after pip list is not read as a package
     steps:
       - fixture:
-          file: pip-list-then-prompt.txt
+          path: pip-list-then-prompt.txt
           from: "${specdir}/testdata/decoys/pip-list-then-prompt.txt"
       - run:
           command: jz --file pip-list-then-prompt.txt
@@ -239,7 +239,7 @@ scenarios:
   - name: go list output is not read as go test results
     steps:
       - fixture:
-          file: go-list.txt
+          path: go-list.txt
           from: "${specdir}/testdata/decoys/go-list-packages.txt"
       - run:
           command: jz --file go-list.txt
@@ -264,7 +264,7 @@ scenarios:
   - name: a path never names a definition that describes only a shape
     steps:
       - fixture:
-          file: csv/comma
+          path: csv/comma
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --explain --file ${workdir}/csv/comma
@@ -278,7 +278,7 @@ scenarios:
       # The same for the other shapes, where the wrong reading was a
       # parse failure rather than wrong JSON.
       - fixture:
-          file: table/whitespace
+          path: table/whitespace
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/table/whitespace
@@ -288,7 +288,7 @@ scenarios:
             json:
               - { path: "$[1].use_percent", equals: 92 }
       - fixture:
-          file: ini/default
+          path: ini/default
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/ini/default
@@ -300,7 +300,7 @@ scenarios:
       # A path that names a definition of a command still works, which is
       # what the rule is for.
       - fixture:
-          file: etc/fstab
+          path: etc/fstab
           content: |
             /dev/sda1  /      ext4  defaults    0 1
             UUID=abcd  /boot  vfat  umask=0077  0 2
@@ -313,7 +313,7 @@ scenarios:
       # A dot in the file name is a dash in the variant name, and a file
       # one directory down joins that directory to its name.
       - fixture:
-          file: etc/resolv.conf
+          path: etc/resolv.conf
           content: |
             nameserver 192.0.2.53
             search example.com
@@ -324,7 +324,7 @@ scenarios:
           stderr:
             contains: "etc/resolv-conf from embedded"
       - fixture:
-          file: proc/self/io
+          path: proc/self/io
           from: "${specdir}/../../registry/parsers/proc/self-io/testdata/cat.txt"
       - run:
           command: jz --explain --file ${workdir}/proc/self/io
@@ -334,7 +334,7 @@ scenarios:
             contains: "proc/self-io from embedded"
       # A capture saved with an extension still names nothing.
       - fixture:
-          file: etc/fstab.txt
+          path: etc/fstab.txt
           content: |
             /dev/sda1  /      ext4  defaults    0 1
       - run:
@@ -349,7 +349,7 @@ scenarios:
   - name: a path a stream cannot read the text with is dropped the way the whole document drops it
     steps:
       - fixture:
-          file: etc/fstab
+          path: etc/fstab
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --file ${workdir}/etc/fstab

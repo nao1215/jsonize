@@ -18,7 +18,7 @@ scenarios:
   - name: bash completes subcommands, options, parsers, variants and paths, and runs nothing
     steps:
       - fixture:
-          file: reg/parsers/e2etool/plain/parser.yaml
+          path: reg/parsers/e2etool/plain/parser.yaml
           content: |
             format: 1
             command: e2etool
@@ -26,21 +26,21 @@ scenarios:
             detect: {signature: {all: ['\Ae2etool ']}}
             parse: {type: regex, pattern: '^e2etool (?P<v>.+)$'}
       - fixture:
-          file: bin/e2etool
+          path: bin/e2etool
           mode: "0755"
           content: |
             #!/bin/sh
             touch "$(dirname "$0")/../ran"
       - fixture:
-          file: files/file one.txt
+          path: files/file one.txt
           content: "x\n"
       - fixture:
-          file: files/filter.csv
+          path: files/filter.csv
           content: "a,b\n"
       # The driver is written here rather than kept as a file: a Windows
       # checkout would give a file CRLF endings, which bash does not read.
       - fixture:
-          file: complete.sh
+          path: complete.sh
           content: |
             # Drives the bash completion jz prints the way readline does: COMP_WORDS
             # holds the words as bash splits them, "=" included, COMP_CWORD the one
@@ -135,7 +135,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/e2etool/plain/parser.yaml
+          path: reg/parsers/e2etool/plain/parser.yaml
           content: |
             format: 1
             command: e2etool
@@ -143,7 +143,7 @@ scenarios:
             detect: {signature: {all: ['\Ae2etool ']}}
             parse: {type: regex, pattern: '^e2etool (?P<v>.+)$'}
       - fixture:
-          file: bin/e2etool
+          path: bin/e2etool
           mode: "0755"
           content: |
             #!/bin/sh

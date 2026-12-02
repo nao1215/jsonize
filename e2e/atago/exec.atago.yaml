@@ -12,7 +12,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -39,7 +39,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -61,7 +61,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -94,7 +94,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -123,7 +123,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -143,7 +143,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -164,7 +164,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -227,7 +227,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -250,14 +250,14 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
             variant: default
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/one/default/parser.yaml
+          path: reg/parsers/one/default/parser.yaml
           content: |
             format: 1
             command: one
@@ -338,7 +338,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -392,7 +392,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -435,7 +435,7 @@ scenarios:
       - assert:
           exit_code: 0
       - fixture:
-          file: stat/notes.txt
+          path: stat/notes.txt
           content: |
             one
             two
@@ -493,11 +493,11 @@ scenarios:
       - assert:
           exit_code: 0
       - fixture:
-          file: inspect/old.txt
+          path: inspect/old.txt
           content: |
             old
       - fixture:
-          file: inspect/remove.txt
+          path: inspect/remove.txt
           content: |
             remove
       - run:
@@ -521,7 +521,7 @@ scenarios:
       - assert:
           exit_code: 0
       - fixture:
-          file: inspect/created.txt
+          path: inspect/created.txt
           content: |
             created
       - run:
@@ -529,7 +529,7 @@ scenarios:
       - assert:
           exit_code: 0
       - fixture:
-          file: inspect/scratch.txt
+          path: inspect/scratch.txt
           content: |
             scratch
       - run:
@@ -576,7 +576,7 @@ scenarios:
               - { path: "$[0].note", matches: "^[0-9a-f]{40,64}$" }
               - { path: "$[0].object", matches: "^[0-9a-f]{40,64}$" }
       - fixture:
-          file: submodule.txt
+          path: submodule.txt
           from: "${specdir}/../../registry/parsers/git/submodule-status/testdata/submodule-uninitialized.txt"
       - run:
           command: jz --explain --parser git

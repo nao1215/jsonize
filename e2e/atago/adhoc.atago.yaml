@@ -36,7 +36,7 @@ scenarios:
   - name: a table drawn with rules is read cell by cell
     steps:
       - fixture:
-          file: box.txt
+          path: box.txt
           from: "${specdir}/testdata/box-table.txt"
       - run:
           command: "jz --define 'parse: {type: table, split: box}' --file ${workdir}/box.txt"
@@ -59,7 +59,7 @@ scenarios:
       # A rule separates the header from the body and nothing else in the
       # common case, so every line of the body is a row.
       - fixture:
-          file: rows.txt
+          path: rows.txt
           content: |
             +----+-------+
             | id | name  |
@@ -80,7 +80,7 @@ scenarios:
   - name: an ini file is read as sections of keys
     steps:
       - fixture:
-          file: settings.ini
+          path: settings.ini
           from: "${specdir}/testdata/sections.ini"
       - run:
           command: jz --parser ini --file ${workdir}/settings.ini
@@ -136,7 +136,7 @@ scenarios:
   - name: a shape definition is never reached by automatic detection
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --explain --file ${workdir}/df-gnu.txt
@@ -188,7 +188,7 @@ scenarios:
   - name: a csv row that repeats the header is a row
     steps:
       - fixture:
-          file: rows.csv
+          path: rows.csv
           content: |
             name,count
             x,1
@@ -232,7 +232,7 @@ scenarios:
   - name: a quoted csv value keeps the blank line it holds
     steps:
       - fixture:
-          file: quoted.csv
+          path: quoted.csv
           content: |
             x
             "a
@@ -271,7 +271,7 @@ scenarios:
   - name: a csv error names the line of the input it is on
     steps:
       - fixture:
-          file: bad.csv
+          path: bad.csv
           content: |
             x,y
             1,"a
@@ -296,7 +296,7 @@ scenarios:
       # A quote in the middle of a field is refused on its own line, and
       # the message is about the input rather than about a record.
       - fixture:
-          file: quote.csv
+          path: quote.csv
           content: |
             x,y
             1,"a

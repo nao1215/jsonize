@@ -10,7 +10,7 @@ suite:
   # its input.
   setup:
     - fixture:
-        file: bin/.keep
+        path: bin/.keep
         content: ""
     - run:
         command: e2ehelper as standin ${suitedir}/bin
@@ -24,7 +24,7 @@ scenarios:
   - name: every parse type that yields records streams the same records it prints whole
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem     1K-blocks    Used Available Use% Mounted on
             tmpfs            1000000    5000    995000   1% /run
@@ -40,7 +40,7 @@ scenarios:
 
       # regex, one object per line.
       - fixture:
-          file: mount.txt
+          path: mount.txt
           content: |
             proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
             sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
@@ -55,7 +55,7 @@ scenarios:
 
       # kv, one object per key.
       - fixture:
-          file: passwd.txt
+          path: passwd.txt
           content: |
             root:x:0:0:root:/root:/bin/bash
             daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
@@ -71,7 +71,7 @@ scenarios:
       # records, one object per block; a block closes at the next start
       # line and the last one at the end of the input.
       - fixture:
-          file: hosts.txt
+          path: hosts.txt
           content: |
             127.0.0.1	localhost
             192.168.10.2	host1 host1.example.com
@@ -87,7 +87,7 @@ scenarios:
   - name: a format read as one object has no streaming form
     steps:
       - fixture:
-          file: uptime.txt
+          path: uptime.txt
           content: |
              14:20:01 up 13 days,  4:30,  2 users,  load average: 0.52, 0.58, 0.59
       - run:
@@ -122,7 +122,7 @@ scenarios:
   - name: a record that cannot be read leaves the ones before it written
     steps:
       - fixture:
-          file: broken.txt
+          path: broken.txt
           content: |
             Filesystem     1K-blocks    Used Available Use% Mounted on
             tmpfs            1000000    5000    995000   1% /run
@@ -147,7 +147,7 @@ scenarios:
   - name: a record in the middle that cannot be read ends the stream there
     steps:
       - fixture:
-          file: gap.txt
+          path: gap.txt
           content: |
             Filesystem     1K-blocks    Used Available Use% Mounted on
             tmpfs            1000000    5000    995000   1% /run
@@ -174,7 +174,7 @@ scenarios:
   - name: --extract applies to every record of a stream
     steps:
       - fixture:
-          file: df2.txt
+          path: df2.txt
           content: |
             Filesystem     1K-blocks    Used Available Use% Mounted on
             tmpfs            1000000    5000    995000   1% /run
@@ -203,7 +203,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: failing-du
+          path: failing-du
           mode: "0755"
           content: |
             #!/bin/sh
@@ -228,7 +228,7 @@ scenarios:
   - name: a composite streams part by part, and --extract names the parts
     steps:
       - fixture:
-          file: ping.txt
+          path: ping.txt
           from: "${specdir}/testdata/ping-macos-26-timeout.txt"
       - run:
           command: jz --stream --file ${workdir}/ping.txt
@@ -253,7 +253,7 @@ scenarios:
   - name: a csv without a header line streams the records it reads whole
     steps:
       - fixture:
-          file: rows.csv
+          path: rows.csv
           content: |
             id,note
             1,"two
@@ -281,7 +281,7 @@ scenarios:
       # its own record, reported against its own line, and the stream
       # ends there rather than swallowing the lines after it.
       - fixture:
-          file: bad-quote.csv
+          path: bad-quote.csv
           content: "1,x\"y\n2,z\n3,w\n"
       - run:
           command: jz --stream --parser csv --variant comma-no-header --file ${workdir}/bad-quote.csv
@@ -294,7 +294,7 @@ scenarios:
   - name: a NUL-separated record is written when its NUL arrives, with the input still open
     steps:
       - fixture:
-          file: zero.feed
+          path: zero.feed
           content: |
             send hello\x00
             expect 1
@@ -338,7 +338,7 @@ scenarios:
   - name: the first record is written once the lines that decide the format have come
     steps:
       - fixture:
-          file: vmstat.feed
+          path: vmstat.feed
           content: |
             send procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n
             send  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n
@@ -382,7 +382,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: vmstat.feed
+          path: vmstat.feed
           content: |
             send procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n
             send  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n
@@ -409,7 +409,7 @@ scenarios:
   - name: a stream ends at a bad record while the producer is still running
     steps:
       - fixture:
-          file: skip.feed
+          path: skip.feed
           content: |
             send root:x:0:0:root:/root:/bin/bash\n
             expect 1
@@ -451,7 +451,7 @@ scenarios:
   - name: a quoted csv value over several lines is one record, blank line included
     steps:
       - fixture:
-          file: csv.feed
+          path: csv.feed
           content: |
             send x\n
             send "a\n
@@ -483,7 +483,7 @@ scenarios:
   - name: text after hundreds of blank lines streams as it converts whole
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           from: "${specdir}/testdata/df-after-blank-lines.txt"
       - run:
           command: jz --file ${workdir}/df.txt
@@ -516,7 +516,7 @@ scenarios:
   - name: a byte order mark behind a colour code reads the same whole and streamed
     steps:
       - fixture:
-          file: marked.txt
+          path: marked.txt
           content: "\x1b[31m\uFEFFFilesystem     1K-blocks    Used Available Use% Mounted on\x1b[0m\r\ntmpfs            1000000    5000    995000   1% /run\r\n"
       - run:
           command: jz --file ${workdir}/marked.txt
@@ -548,7 +548,7 @@ scenarios:
   - name: a blank line the definition keeps still goes through input.ignore in a stream
     steps:
       - fixture:
-          file: gaps.txt
+          path: gaps.txt
           content: |
             a
 
@@ -591,7 +591,7 @@ scenarios:
           stderr:
             contains: "jz: jsonl: line 2: the line is not one JSON value"
       - fixture:
-          file: mixed.ltsv
+          path: mixed.ltsv
           content: "host:a\tstatus:200\nbroken line\nhost:b\tstatus:500\n"
       - run:
           command: jz --file ${workdir}/mixed.ltsv --stream
@@ -603,7 +603,7 @@ scenarios:
           stderr:
             contains: "jz: ltsv: line 2"
       - fixture:
-          file: latin1.lines
+          path: latin1.lines
           base64: "b25lCmNhZukKdHdvCg=="
       - run:
           command: jz --format lines --stream --file ${workdir}/latin1.lines
@@ -615,7 +615,7 @@ scenarios:
           stderr:
             contains: "jz: lines: line 2: the text is not valid UTF-8"
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem     1K-blocks    Used Available Use% Mounted on
             tmpfs           12882672    2388  12880284   1% /run
