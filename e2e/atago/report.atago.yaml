@@ -16,7 +16,7 @@ scenarios:
   - name: iostat with an interval is an array of samples
     steps:
       - fixture:
-          file: iostat.txt
+          path: iostat.txt
           from: "${specdir}/testdata/iostat-repeated.txt"
       - run:
           command: jz --file ${workdir}/iostat.txt
@@ -54,7 +54,7 @@ scenarios:
   - name: a single-shot iostat report is one sample
     steps:
       - fixture:
-          file: iostat1.txt
+          path: iostat1.txt
           from: "${specdir}/testdata/iostat-single.txt"
       - run:
           command: jz --file ${workdir}/iostat1.txt
@@ -76,7 +76,7 @@ scenarios:
   - name: mpstat with an interval closes with the summary as its own sample
     steps:
       - fixture:
-          file: mpstat.txt
+          path: mpstat.txt
           from: "${specdir}/testdata/mpstat-repeated.txt"
       - run:
           command: jz --file ${workdir}/mpstat.txt
@@ -106,7 +106,7 @@ scenarios:
   - name: vmstat and sar keep the one table they print
     steps:
       - fixture:
-          file: vmstat.txt
+          path: vmstat.txt
           from: "${specdir}/testdata/vmstat-repeated.txt"
       - run:
           command: jz --file ${workdir}/vmstat.txt
@@ -117,7 +117,7 @@ scenarios:
               - { path: "$", length: 3 }
               - { path: "$[0].r", gte: 0 }
       - fixture:
-          file: sar.txt
+          path: sar.txt
           from: "${specdir}/testdata/sar-cpu-repeated.txt"
       - run:
           command: jz --file ${workdir}/sar.txt

@@ -84,7 +84,7 @@ scenarios:
           stdout:
             json: { path: "$[0].name", equals: "." }
       - fixture:
-          file: words.txt
+          path: words.txt
           content: "one two\nthree\n"
       - run:
           command: jz run wc words.txt
@@ -191,10 +191,10 @@ scenarios:
     only: {os: darwin}
     steps:
       - fixture:
-          file: a/x
+          path: a/x
           content: "x\n"
       - fixture:
-          file: b/y
+          path: b/y
           content: "y\n"
       - run:
           command: jz run --stream du -s a b
@@ -269,16 +269,16 @@ scenarios:
     only: {os: darwin}
     steps:
       - fixture:
-          file: file.txt
+          path: file.txt
           content: "hello\n"
       - fixture:
-          file: with space.txt
+          path: with space.txt
           content: "x"
       - fixture:
-          file: dir/.keep
+          path: dir/.keep
           content: ""
       - fixture:
-          file: link
+          path: link
           symlink: file.txt
       - run:
           command: jz run --explain stat ${workdir}/file.txt ${workdir}/dir ${workdir}/link "${workdir}/with space.txt"
@@ -325,10 +325,10 @@ scenarios:
     only: {os: darwin}
     steps:
       - fixture:
-          file: dir/a b.txt
+          path: dir/a b.txt
           content: ""
       - fixture:
-          file: dir/日本語.txt
+          path: dir/日本語.txt
           content: ""
       - run:
           command: jz run ls ${workdir}/dir
@@ -542,7 +542,7 @@ scenarios:
           stdout:
             json: { path: "$[0].file", equals: /bin/ls }
       - fixture:
-          file: hello.txt
+          path: hello.txt
           content: "hello\n"
       - run:
           command: jz run --explain shasum -a 256 ${workdir}/hello.txt

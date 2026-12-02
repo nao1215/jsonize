@@ -591,7 +591,7 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/lsblk
+          path: bin/lsblk
           mode: "0755"
           content: |
             #!/bin/sh
@@ -601,13 +601,13 @@ scenarios:
             *) cat "$(dirname "$0")/../captured/lsblk-f.txt" ;;
             esac
       - fixture:
-          file: captured/lsblk-f-r.txt
+          path: captured/lsblk-f-r.txt
           from: "${specdir}/../../registry/parsers/lsblk/filesystems-raw/testdata/devices.txt"
       - fixture:
-          file: captured/lsblk-f.txt
+          path: captured/lsblk-f.txt
           from: "${specdir}/../../registry/parsers/lsblk/filesystems/testdata/util-linux-2.41.txt"
       - fixture:
-          file: captured/lsblk-b-r.txt
+          path: captured/lsblk-b-r.txt
           from: "${specdir}/../../registry/testdata/decoys/lsblk-bytes-raw.txt"
       - run:
           command: jz run --explain lsblk -f -r
@@ -899,13 +899,13 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/aplay
+          path: bin/aplay
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/aplay-l.txt"
       - fixture:
-          file: captured/aplay-l.txt
+          path: captured/aplay-l.txt
           from: "${specdir}/../../registry/parsers/aplay/devices/testdata/hdmi.txt"
       - run:
           command: jz run --explain aplay -l
@@ -918,13 +918,13 @@ scenarios:
               - { path: "$[0].device.card", equals: 0 }
               - { path: "$[0].subdevices[0].index", equals: 0 }
       - fixture:
-          file: bin/iw
+          path: bin/iw
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/iw-dev.txt"
       - fixture:
-          file: captured/iw-dev.txt
+          path: captured/iw-dev.txt
           from: "${specdir}/../../registry/parsers/iw/dev/testdata/one-phy.txt"
       - run:
           command: jz run --explain iw dev
@@ -937,13 +937,13 @@ scenarios:
               - { path: "$[0].phy", equals: 0 }
               - { path: "$[0].children[0].children[0].name", equals: wdev }
       - fixture:
-          file: bin/lspci
+          path: bin/lspci
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/lspci-vv.txt"
       - fixture:
-          file: captured/lspci-vv.txt
+          path: captured/lspci-vv.txt
           from: "${specdir}/../../registry/parsers/lspci/verbose/testdata/two-devices.txt"
       - run:
           command: jz run --explain lspci -vv
@@ -957,16 +957,16 @@ scenarios:
               - { path: "$[0].slot", equals: "00:00.0" }
               - { path: "$[0].children[0].key", equals: Subsystem }
       - fixture:
-          file: bin/systemd-analyze
+          path: bin/systemd-analyze
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/systemd-analyze-$1.txt"
       - fixture:
-          file: captured/systemd-analyze-critical-chain.txt
+          path: captured/systemd-analyze-critical-chain.txt
           from: "${specdir}/../../registry/parsers/systemd-analyze/critical-chain/testdata/boot.txt"
       - fixture:
-          file: captured/systemd-analyze-security.txt
+          path: captured/systemd-analyze-security.txt
           from: "${specdir}/../../registry/parsers/systemd-analyze/security/testdata/services.txt"
       - run:
           command: jz run --explain systemd-analyze critical-chain
@@ -992,13 +992,13 @@ scenarios:
               - { path: "$[1].predicate", equals: EXPOSED }
       # With no subcommand powerprofilesctl lists the profiles too.
       - fixture:
-          file: bin/powerprofilesctl
+          path: bin/powerprofilesctl
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/powerprofilesctl-list.txt"
       - fixture:
-          file: captured/powerprofilesctl-list.txt
+          path: captured/powerprofilesctl-list.txt
           from: "${specdir}/../../registry/parsers/powerprofilesctl/list/testdata/ppd-0.30.txt"
       - run:
           command: jz run --explain powerprofilesctl
@@ -1014,7 +1014,7 @@ scenarios:
       # blank path or bus address of a node stays null rather than moving
       # the device name into that column. -short wins when both are given.
       - fixture:
-          file: bin/lshw
+          path: bin/lshw
           mode: "0755"
           content: |
             #!/bin/sh
@@ -1023,10 +1023,10 @@ scenarios:
             *) cat "$(dirname "$0")/../captured/lshw-businfo.txt" ;;
             esac
       - fixture:
-          file: captured/lshw-short.txt
+          path: captured/lshw-short.txt
           from: "${specdir}/../../registry/parsers/lshw/short/testdata/lshw-b.02.19.txt"
       - fixture:
-          file: captured/lshw-businfo.txt
+          path: captured/lshw-businfo.txt
           from: "${specdir}/../../registry/parsers/lshw/businfo/testdata/lshw-b.02.19.txt"
       - run:
           command: jz run --explain lshw -businfo -short
@@ -1055,13 +1055,13 @@ scenarios:
       # A lock named in kana takes two columns a character, and the
       # values after it stay under their own headers.
       - fixture:
-          file: bin/systemd-inhibit
+          path: bin/systemd-inhibit
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/systemd-inhibit-list.txt"
       - fixture:
-          file: captured/systemd-inhibit-list.txt
+          path: captured/systemd-inhibit-list.txt
           from: "${specdir}/../../registry/parsers/systemd-inhibit/list/testdata/systemd-259.txt"
       - run:
           command: jz run --explain systemd-inhibit --list
@@ -1075,13 +1075,13 @@ scenarios:
               - { path: "$[8].uid", equals: 1000 }
               - { path: "$[8].mode", equals: delay }
       - fixture:
-          file: bin/blkid
+          path: bin/blkid
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/blkid-export.txt"
       - fixture:
-          file: captured/blkid-export.txt
+          path: captured/blkid-export.txt
           from: "${specdir}/../../registry/parsers/blkid/export/testdata/two-devices.txt"
       - run:
           command: jz run --explain blkid -o export
@@ -1107,14 +1107,14 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/ping
+          path: bin/ping
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/ping-unreachable.txt"
             exit 1
       - fixture:
-          file: captured/ping-unreachable.txt
+          path: captured/ping-unreachable.txt
           from: "${specdir}/../../registry/parsers/ping/linux/testdata/unreachable.txt"
       - run:
           command: jz run --explain ping -c 3 192.0.2.10
@@ -1203,7 +1203,7 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/pactl
+          path: bin/pactl
           mode: "0755"
           content: |
             #!/bin/sh
@@ -1239,7 +1239,7 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/pactl
+          path: bin/pactl
           mode: "0755"
           content: |
             #!/bin/sh
@@ -1359,10 +1359,10 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "duh/empty"
+          path: "duh/empty"
           content: ""
       - fixture:
-          file: "duh/full"
+          path: "duh/full"
           content: "x\n"
       - run:
           command: jz run du -h duh/empty duh/full
@@ -1377,10 +1377,10 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "sp/ lead"
+          path: "sp/ lead"
           content: "x\n"
       - fixture:
-          file: "sp/trail "
+          path: "sp/trail "
           content: "y\n"
       - run:
           command: jz run ls -l sp
@@ -1413,10 +1413,10 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: tree/a.txt
+          path: tree/a.txt
           content: "hi\n"
       - fixture:
-          file: "tree/sub/b:"
+          path: "tree/sub/b:"
           content: "x\n"
       - run:
           command: jz run --explain ls -lR tree
@@ -1456,7 +1456,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: src/a.txt
+          path: src/a.txt
           content: "hi\n"
       - run:
           command: busybox tar -cf a.tar src
@@ -1505,13 +1505,13 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: one/target
+          path: one/target
           content: "x\n"
       - fixture:
-          file: "one/a -> b"
+          path: "one/a -> b"
           content: "y\n"
       - fixture:
-          file: two/plain
+          path: two/plain
           content: "z\n"
       - run:
           shell: true
@@ -1548,7 +1548,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "repo/a -> b"
+          path: "repo/a -> b"
           content: "x\n"
       - run:
           shell: true
@@ -1629,16 +1629,16 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/lsblk
+          path: bin/lsblk
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/lsblk.txt"
       - fixture:
-          file: captured/lsblk.txt
+          path: captured/lsblk.txt
           from: "${specdir}/../../registry/parsers/lsblk/linux/testdata/c-locale-tree.txt"
       - fixture:
-          file: utf-8.txt
+          path: utf-8.txt
           from: "${specdir}/../../registry/parsers/lsblk/linux/testdata/utf-8.txt"
       - run:
           command: jz run lsblk
@@ -1670,7 +1670,7 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/lsblk
+          path: bin/lsblk
           mode: "0755"
           content: |
             #!/bin/sh
@@ -1679,13 +1679,13 @@ scenarios:
             *) cat "$(dirname "$0")/../captured/lsblk-m.txt" ;;
             esac
       - fixture:
-          file: captured/lsblk-m.txt
+          path: captured/lsblk-m.txt
           from: "${specdir}/../../registry/parsers/lsblk/permissions/testdata/no-device-nodes.txt"
       - fixture:
-          file: captured/lsblk-m-r.txt
+          path: captured/lsblk-m-r.txt
           from: "${specdir}/../../registry/parsers/lsblk/permissions-raw/testdata/container.txt"
       - fixture:
-          file: owner-missing.txt
+          path: owner-missing.txt
           from: "${specdir}/../../registry/parsers/lsblk/permissions/testdata/owner-missing.txt"
       - run:
           command: jz run --explain lsblk -m
@@ -1732,13 +1732,13 @@ scenarios:
       PATH: "${workdir}/bin:${env:PATH}"
     steps:
       - fixture:
-          file: bin/ping
+          path: bin/ping
           mode: "0755"
           content: |
             #!/bin/sh
             cat "$(dirname "$0")/../captured/ping.txt"
       - fixture:
-          file: captured/ping.txt
+          path: captured/ping.txt
           from: "${specdir}/../../registry/parsers/ping/linux/testdata/iputils-2.txt"
       - run:
           command: jz run --stream ping -c 2 127.0.0.1
@@ -1757,16 +1757,16 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: dir/a b.txt
+          path: dir/a b.txt
           content: ""
       - fixture:
-          file: dir/ lead
+          path: dir/ lead
           content: ""
       - fixture:
-          file: dir/日本語.txt
+          path: dir/日本語.txt
           content: ""
       - fixture:
-          file: empty/.keep
+          path: empty/.keep
           content: ""
       - run:
           command: jz run ls ${workdir}/dir
@@ -1830,7 +1830,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "-l"
+          path: "-l"
           content: ""
       - run:
           command: jz run --explain ls -- -l
@@ -2013,7 +2013,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: owned.txt
+          path: owned.txt
           content: "x\n"
       - run:
           command: stat -c %U owned.txt
@@ -2227,7 +2227,7 @@ scenarios:
   - name: jz run gzip -l lands on gzip/list and -lv on gzip/list-verbose
     steps:
       - fixture:
-          file: plain.txt
+          path: plain.txt
           content: "hello world\nhello world\nhello world\n"
       - run:
           command: gzip -k plain.txt
@@ -2265,7 +2265,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: listing/a b
+          path: listing/a b
           content: "x\n"
       - run:
           command: jz run ls -l ${workdir}/listing
@@ -2290,7 +2290,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: sums/notes.txt
+          path: sums/notes.txt
           content: "hello\n"
       - run:
           command: jz run cksum -a sha256 ${workdir}/sums/notes.txt
@@ -2366,12 +2366,12 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "back up [1]/notes.txt"
+          path: "back up [1]/notes.txt"
           content: |
             one
             two
       - fixture:
-          file: "back up [1]/sub/report.txt"
+          path: "back up [1]/sub/report.txt"
           content: |
             three
       - run:
@@ -2437,11 +2437,11 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "up loads/tree/notes.txt"
+          path: "up loads/tree/notes.txt"
           content: |
             alpha
       - fixture:
-          file: "up loads/tree/docs/report.txt"
+          path: "up loads/tree/docs/report.txt"
           content: |
             beta beta beta
       - run:
@@ -2501,7 +2501,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "up loads/report [final].pdf"
+          path: "up loads/report [final].pdf"
           content: |
             %PDF-1.5
             1 0 obj
@@ -2547,7 +2547,7 @@ scenarios:
             contains: "Couldn't open file"
           stdout: {empty: true}
       - fixture:
-          file: "up loads/not-a.pdf"
+          path: "up loads/not-a.pdf"
           content: |
             this is not a PDF
       - run:
@@ -2620,7 +2620,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "up loads/note [1].txt"
+          path: "up loads/note [1].txt"
           content: |
             plain text
       - run:
@@ -2666,7 +2666,7 @@ scenarios:
     only: {os: linux}
     steps:
       - fixture:
-          file: "up loads/receipt [1].png"
+          path: "up loads/receipt [1].png"
           from: "${specdir}/testdata/ocr-invoice.png"
       - run:
           command: jz run --explain tesseract "${workdir}/up loads/receipt [1].png" stdout tsv

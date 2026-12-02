@@ -7,7 +7,7 @@ suite:
   # its input and prints what the environment tells it to.
   setup:
     - fixture:
-        file: bin/.keep
+        path: bin/.keep
         content: ""
     - run:
         command: e2ehelper as standin ${suitedir}/bin
@@ -153,12 +153,12 @@ scenarios:
   - name: a parser added as YAML is detected without rebuilding jz
     steps:
       - fixture:
-          file: reg/registry.yaml
+          path: reg/registry.yaml
           content: |
             format: 1
             name: local
       - fixture:
-          file: reg/parsers/greet/default/parser.yaml
+          path: reg/parsers/greet/default/parser.yaml
           content: |
             format: 1
             command: greet
@@ -203,7 +203,7 @@ scenarios:
   - name: JSONIZE_REGISTRY_PATH adds registries too
     steps:
       - fixture:
-          file: extra/parsers/bye/default/parser.yaml
+          path: extra/parsers/bye/default/parser.yaml
           content: |
             format: 1
             command: bye
@@ -238,7 +238,7 @@ scenarios:
       XDG_CONFIG_HOME: "${workdir}/xdg"
     steps:
       - fixture:
-          file: xdg/jsonize/registry/parsers/df/gnu/parser.yaml
+          path: xdg/jsonize/registry/parsers/df/gnu/parser.yaml
           content: |
             format: 1
             command: df
@@ -278,7 +278,7 @@ scenarios:
   - name: a broken definition is skipped with a warning, not fatally
     steps:
       - fixture:
-          file: reg/parsers/bad/one/parser.yaml
+          path: reg/parsers/bad/one/parser.yaml
           content: |
             format: 1
             command: bad
@@ -287,7 +287,7 @@ scenarios:
               type: regex
               pattern: '(unclosed'
       - fixture:
-          file: reg/parsers/good/one/parser.yaml
+          path: reg/parsers/good/one/parser.yaml
           content: |
             format: 1
             command: good
@@ -314,14 +314,14 @@ scenarios:
   - name: a definition in the wrong directory or a newer format is rejected
     steps:
       - fixture:
-          file: reg/parsers/df/gnu/parser.yaml
+          path: reg/parsers/df/gnu/parser.yaml
           content: |
             format: 1
             command: df
             variant: bsd
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/x/y/parser.yaml
+          path: reg/parsers/x/y/parser.yaml
           content: |
             format: 2
             command: x
@@ -354,12 +354,12 @@ scenarios:
   - name: jz test passes a correct definition
     steps:
       - fixture:
-          file: ok/registry.yaml
+          path: ok/registry.yaml
           content: |
             format: 1
             name: local
       - fixture:
-          file: ok/parsers/greet/default/parser.yaml
+          path: ok/parsers/greet/default/parser.yaml
           content: |
             format: 1
             command: greet
@@ -374,11 +374,11 @@ scenarios:
             fields:
               times: {type: int}
       - fixture:
-          file: ok/parsers/greet/default/testdata/basic.txt
+          path: ok/parsers/greet/default/testdata/basic.txt
           content: |
             hello atago x7
       - fixture:
-          file: ok/parsers/greet/default/testdata/basic.json
+          path: ok/parsers/greet/default/testdata/basic.json
           content: |
             [{"name": "atago", "times": 7}]
       - run:
@@ -393,7 +393,7 @@ scenarios:
   - name: jz test --update writes the golden file the fixture had none of
     steps:
       - fixture:
-          file: new/parsers/greet/default/parser.yaml
+          path: new/parsers/greet/default/parser.yaml
           content: |
             format: 1
             command: greet
@@ -405,7 +405,7 @@ scenarios:
             fields:
               times: {type: int}
       - fixture:
-          file: new/parsers/greet/default/testdata/basic.txt
+          path: new/parsers/greet/default/testdata/basic.txt
           content: |
             hello atago x7
       - run:
@@ -428,7 +428,7 @@ scenarios:
   - name: jz test fails when the golden file disagrees with the output
     steps:
       - fixture:
-          file: stale/parsers/greet/default/parser.yaml
+          path: stale/parsers/greet/default/parser.yaml
           content: |
             format: 1
             command: greet
@@ -438,11 +438,11 @@ scenarios:
               type: regex
               pattern: '^hello (?P<name>\S+)$'
       - fixture:
-          file: stale/parsers/greet/default/testdata/basic.txt
+          path: stale/parsers/greet/default/testdata/basic.txt
           content: |
             hello atago
       - fixture:
-          file: stale/parsers/greet/default/testdata/basic.json
+          path: stale/parsers/greet/default/testdata/basic.json
           content: |
             [{"name": "somebody else"}]
       - run:
@@ -476,7 +476,7 @@ scenarios:
   - name: jz test fails a definition that reads an official fixture
     steps:
       - fixture:
-          file: wide/parsers/greet/default/parser.yaml
+          path: wide/parsers/greet/default/parser.yaml
           content: |
             format: 1
             command: greet
@@ -486,7 +486,7 @@ scenarios:
               type: regex
               pattern: '^(?P<line>.+)$'
       - fixture:
-          file: wide/parsers/greet/default/testdata/basic.txt
+          path: wide/parsers/greet/default/testdata/basic.txt
           content: |
             Filesystem here
       - run:
@@ -512,7 +512,7 @@ scenarios:
   - name: a definition in a preferred registry wins over the built-in one
     steps:
       - fixture:
-          file: wins/parsers/greet/x/parser.yaml
+          path: wins/parsers/greet/x/parser.yaml
           content: |
             format: 1
             command: greet
@@ -559,7 +559,7 @@ scenarios:
   - name: a manifest disables a definition of a lower registry
     steps:
       - fixture:
-          file: off/registry.yaml
+          path: off/registry.yaml
           content: |
             format: 1
             name: local
@@ -567,7 +567,7 @@ scenarios:
               - file/posix
               - nothing-here
       - fixture:
-          file: text.txt
+          path: text.txt
           content: |
             /etc/hosts: ASCII text
       - run:
@@ -608,7 +608,7 @@ scenarios:
   - name: an unknown key says a newer jz may be needed, and jz list counts the skips
     steps:
       - fixture:
-          file: newer/parsers/greet/x/parser.yaml
+          path: newer/parsers/greet/x/parser.yaml
           content: |
             format: 1
             command: greet
@@ -637,7 +637,7 @@ scenarios:
   - name: a registry that cannot be loaded does not stand in the way of --define
     steps:
       - fixture:
-          file: reg/registry.yaml
+          path: reg/registry.yaml
           content: |
             format: 999
       - run:
@@ -694,10 +694,10 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: absent/.keep
+          path: absent/.keep
           content: ""
       - fixture:
-          file: reg/parsers/x/y/parser.yaml
+          path: reg/parsers/x/y/parser.yaml
           content: |
             format: 1
             command: x
@@ -736,7 +736,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/locked/one/parser.yaml
+          path: reg/parsers/locked/one/parser.yaml
           content: |
             format: 1
             command: locked
@@ -744,7 +744,7 @@ scenarios:
             detect: {signature: {all: ['^locked']}}
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/good/one/parser.yaml
+          path: reg/parsers/good/one/parser.yaml
           content: |
             format: 1
             command: good
@@ -784,12 +784,12 @@ scenarios:
   - name: a registry whose parsers is a file says so
     steps:
       - fixture:
-          file: filereg/registry.yaml
+          path: filereg/registry.yaml
           content: |
             format: 1
             name: filereg
       - fixture:
-          file: filereg/parsers
+          path: filereg/parsers
           content: "not a directory\n"
       - run:
           command: jz
@@ -810,7 +810,7 @@ scenarios:
   - name: the variant named on the command line is the one whose exec.env applies
     steps:
       - fixture:
-          file: reg/parsers/probe/a/parser.yaml
+          path: reg/parsers/probe/a/parser.yaml
           content: |
             format: 1
             command: probe
@@ -819,7 +819,7 @@ scenarios:
             exec: {env: {JZ_PICK: a}}
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/probe/b/parser.yaml
+          path: reg/parsers/probe/b/parser.yaml
           content: |
             format: 1
             command: probe

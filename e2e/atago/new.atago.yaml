@@ -44,16 +44,16 @@ scenarios:
   - name: files and standard input become values, a data file as the format its extension names
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             replicas: 3
             image: "1.2"
       - fixture:
-          file: users.csv
+          path: users.csv
           content: |
             id,name
             1,alice
@@ -112,7 +112,7 @@ scenarios:
           stderr:
             contains: 'the value after := cannot be written: the key "app" is given twice in one object'
       - fixture:
-          file: twice.json
+          path: twice.json
           content: '{"app":"api","app":"web"}'
       - run:
           command: jz new labels:=@${workdir}/twice.json
@@ -138,7 +138,7 @@ scenarios:
   - name: a file that is not what the argument says is refused with its line
     steps:
       - fixture:
-          file: broken.yaml
+          path: broken.yaml
           content: |
             ok: 1
             bad: .nan
@@ -164,7 +164,7 @@ scenarios:
   - name: --string writes its text as it is, where a plain argument reads a file
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - run:
@@ -195,16 +195,16 @@ scenarios:
   - name: --text-file keeps every line ending of a file or of standard input, and refuses text that is not UTF-8
     steps:
       - fixture:
-          file: crlf.txt
+          path: crlf.txt
           content: "first\r\nsecond\r\n\r\n"
       - fixture:
-          file: lf.txt
+          path: lf.txt
           content: "only\n\n"
       - fixture:
-          file: empty.txt
+          path: empty.txt
           content: ""
       - fixture:
-          file: bare.txt
+          path: bare.txt
           content: "no ending"
       - run:
           command: jz new --text-file crlf=${workdir}/crlf.txt --text-file lf=${workdir}/lf.txt --text-file empty=${workdir}/empty.txt --text-file bare=${workdir}/bare.txt lf_less=@${workdir}/lf.txt crlf_less=@${workdir}/crlf.txt
@@ -220,7 +220,7 @@ scenarios:
           stdout:
             equals: "{\"body\":\"line 1\\r\\nline 2\\n\\n\",\"source\":\"ci\"}\n"
       - fixture:
-          file: latin1.txt
+          path: latin1.txt
           base64: "Y2Fm6Qo="
       - run:
           command: jz new --text-file body=${workdir}/latin1.txt
@@ -244,11 +244,11 @@ scenarios:
   - name: --path builds nested objects and arrays from arguments, files and standard input
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             replicas: 3
       - run:
@@ -378,7 +378,7 @@ scenarios:
   - name: --each wraps every JSON Lines record, object, array or scalar, with the fields the arguments give
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - run:
@@ -424,7 +424,7 @@ scenarios:
   - name: --each writes a document as each line arrives
     steps:
       - fixture:
-          file: each.feed
+          path: each.feed
           content: |
             send {"used":1}\n
             expect 1
@@ -465,7 +465,7 @@ scenarios:
           stderr:
             contains: "jz: new: n:=@-: jsonl: line 3: the line is not one JSON value"
       - fixture:
-          file: latin1.txt
+          path: latin1.txt
           base64: "b2sKY2Fm6QpvawpbMQ=="
       - run:
           command: e2ehelper pipe -take 5 -stdin ${workdir}/latin1.txt -- jz new --each line=@-

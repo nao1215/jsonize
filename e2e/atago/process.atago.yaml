@@ -127,11 +127,11 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: slow-du
+          path: slow-du
           mode: "0755"
           from: "${specdir}/testdata/slow-du.sh"
       - fixture:
-          file: pipeline.sh
+          path: pipeline.sh
           mode: "0755"
           content: |
             #!/bin/sh
@@ -160,14 +160,14 @@ scenarios:
       - assert:
           file:
             path: early.ndjson
-            equals: |
+            equals_bytes: |
               {"size":4,"name":"/mnt/1"}
               {"size":8,"name":"/mnt/2"}
       # Nothing is said about a reader that has gone: the shell knows.
       - assert:
           file:
             path: err.txt
-            equals: ""
+            equals_bytes: ""
 
   # jz itself is told to stop while the command is still printing. The
   # signal is passed on to the command, the records already read stay
@@ -176,11 +176,11 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: slow-du
+          path: slow-du
           mode: "0755"
           from: "${specdir}/testdata/slow-du.sh"
       - fixture:
-          file: interrupt.sh
+          path: interrupt.sh
           mode: "0755"
           content: |
             #!/bin/sh
@@ -230,7 +230,7 @@ scenarios:
           timeout: 10s
     steps:
       - fixture:
-          file: slow-du
+          path: slow-du
           mode: "0755"
           from: "${specdir}/testdata/slow-du.sh"
       - signal:
@@ -287,7 +287,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: slow-du
+          path: slow-du
           mode: "0755"
           from: "${specdir}/testdata/slow-du.sh"
       - run:
@@ -353,7 +353,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: cut-du
+          path: cut-du
           mode: "0755"
           content: |
             #!/bin/sh
@@ -384,7 +384,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: reg/parsers/sh/default/parser.yaml
+          path: reg/parsers/sh/default/parser.yaml
           content: |
             format: 1
             command: sh
@@ -416,7 +416,7 @@ scenarios:
     skip: {os: windows}
     steps:
       - fixture:
-          file: filter.sh
+          path: filter.sh
           mode: "0755"
           content: |
             #!/bin/sh
@@ -452,5 +452,5 @@ scenarios:
       - assert:
           file:
             path: out.json
-            equals: |
+            equals_bytes: |
               "4\t/mnt/1"

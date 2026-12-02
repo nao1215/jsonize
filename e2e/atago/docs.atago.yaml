@@ -7,7 +7,7 @@ suite:
   # output a page shows without depending on this machine.
   setup:
     - fixture:
-        file: bin/.keep
+        path: bin/.keep
         content: ""
     - run:
         command: e2ehelper as ls ${suitedir}/bin
@@ -23,7 +23,7 @@ scenarios:
   - name: "README: the examples at the top"
     steps:
       - fixture:
-          file: sales.csv
+          path: sales.csv
           content: |
             sku,units
             007,12
@@ -76,7 +76,7 @@ scenarios:
   - name: "README: jz new with a data file, and --each around a stream"
     steps:
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             replicas: 3
       - run:
@@ -99,7 +99,7 @@ scenarios:
   - name: "usage: Making JSON from arguments"
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - run:
@@ -137,7 +137,7 @@ scenarios:
     only: {os: darwin}
     steps:
       - fixture:
-          file: ping.txt
+          path: ping.txt
           from: "${specdir}/testdata/ping-macos-26-timeout.txt"
       - run:
           command: jz run --stream ${suitedir}/bin/ping -c 2 192.0.2.1
@@ -198,7 +198,7 @@ scenarios:
   - name: "usage: Seeing which parser was chosen"
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --explain=json --file ${workdir}/df-gnu.txt

@@ -60,7 +60,7 @@ scenarios:
           stdout:
             json: { path: "$[0].name", equals: "." }
       - fixture:
-          file: words.txt
+          path: words.txt
           content: "one two\nthree\n"
       - run:
           command: jz run wc words.txt

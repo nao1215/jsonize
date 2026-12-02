@@ -60,7 +60,7 @@ scenarios:
   - name: "Follow a command that keeps printing: --stream writes a line per sample"
     steps:
       - fixture:
-          file: vmstat.txt
+          path: vmstat.txt
           from: "${specdir}/testdata/vmstat-repeated.txt"
       - run:
           command: jz --stream
@@ -150,7 +150,7 @@ scenarios:
   - name: "Convert a CSV file: users.csv becomes one object per row"
     steps:
       - fixture:
-          file: users.csv
+          path: users.csv
           content: |
             id,name,email
             1,alice,alice@example.com
@@ -166,7 +166,7 @@ scenarios:
   - name: "Type the columns of a CSV file: --type converts the columns it names"
     steps:
       - fixture:
-          file: sales.csv
+          path: sales.csv
           content: |
             sku,units,price,in_stock
             007,12,1.50,yes
@@ -182,7 +182,7 @@ scenarios:
   - name: "Read a CSV without a header line: --columns names the columns"
     steps:
       - fixture:
-          file: rows.csv
+          path: rows.csv
           content: |
             1,alice
             2,bob
@@ -197,7 +197,7 @@ scenarios:
   - name: "Convert YAML to JSON: a file by its extension and a pipe with --format"
     steps:
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             name: api
             replicas: 3
@@ -228,7 +228,7 @@ scenarios:
   - name: "Read compressed JSON Lines logs: a gzip file streamed with one key"
     steps:
       - fixture:
-          file: events.jsonl.gz
+          path: events.jsonl.gz
           from: "${specdir}/testdata/events.jsonl.gz"
       - run:
           command: jz --file ${workdir}/events.jsonl.gz --stream --extract msg
@@ -242,7 +242,7 @@ scenarios:
   - name: "Read LTSV access logs: one object per line"
     steps:
       - fixture:
-          file: access.ltsv
+          path: access.ltsv
           content: "time:2026-09-15T07:00:01Z\thost:192.0.2.10\tstatus:200\treq:GET /api HTTP/1.1\ntime:2026-09-15T07:00:02Z\thost:192.0.2.11\tstatus:404\treq:GET /missing HTTP/1.1\n"
       - run:
           command: jz --file ${workdir}/access.ltsv
@@ -313,10 +313,10 @@ scenarios:
   - name: "Keep a file's line endings: --text-file keeps them and =@ drops the last"
     steps:
       - fixture:
-          file: NOTES.txt
+          path: NOTES.txt
           content: "Fixed a crash.\n\nThanks to everyone.\n"
       - fixture:
-          file: TITLE
+          path: TITLE
           content: "Release 1.4\n"
       - run:
           command: jz new --text-file body=${workdir}/NOTES.txt title=@${workdir}/TITLE
@@ -346,11 +346,11 @@ scenarios:
   - name: "Put a file's contents into JSON: a text file and a YAML file as values"
     steps:
       - fixture:
-          file: VERSION
+          path: VERSION
           content: |
             1.4.0
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             name: api
             replicas: 3
@@ -383,7 +383,7 @@ scenarios:
   - name: "Pick the records you want with jq: jq selects the records jz named and typed"
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem      Size  Used Avail Use% Mounted on
             /dev/nvme0n1p2  1.8T  1.6T  145G  92% /
@@ -401,7 +401,7 @@ scenarios:
   - name: "List installed packages by licence: jq reads the fields of every rpm -qia block"
     steps:
       - fixture:
-          file: rpm.txt
+          path: rpm.txt
           content: |
             Name        : bash
             Version     : 5.3.9
@@ -459,7 +459,7 @@ scenarios:
   - name: "Fail a step when a value is out of range: jq -e turns a check into a status"
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem      Size  Used Avail Use% Mounted on
             /dev/nvme0n1p2  1.8T  1.6T  145G  92% /
@@ -473,7 +473,7 @@ scenarios:
           stdout: {empty: true}
       # The same check against a report with nothing over the threshold.
       - fixture:
-          file: quiet.txt
+          path: quiet.txt
           content: |
             Filesystem      Size  Used Avail Use% Mounted on
             tmpfs           7.8G  4.0K  7.8G   1% /tmp
@@ -513,7 +513,7 @@ scenarios:
   - name: "Save a report for a later step: the file jz wrote is read by the next command"
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem      Size  Used Avail Use% Mounted on
             /dev/nvme0n1p2  1.8T  1.6T  145G  92% /
@@ -534,7 +534,7 @@ scenarios:
   - name: "Check an uploaded PDF before rendering it: the page count and the size are numbers"
     steps:
       - fixture:
-          file: pdfinfo.txt
+          path: pdfinfo.txt
           from: "${specdir}/../../registry/parsers/pdfinfo/poppler/testdata/latex.txt"
       - run:
           command: jz --extract Pages --extract Encrypted
@@ -548,7 +548,7 @@ scenarios:
   - name: "List an archive before extracting it: the members and their sizes come out of 7z l -slt"
     steps:
       - fixture:
-          file: 7z.txt
+          path: 7z.txt
           from: "${specdir}/../../registry/parsers/7z/list-technical/testdata/zip.txt"
       - run:
           command: >-
@@ -574,7 +574,7 @@ scenarios:
   - name: "Check when a certificate expires: openssl x509 -noout -dates becomes two RFC 3339 timestamps"
     steps:
       - fixture:
-          file: dates.txt
+          path: dates.txt
           from: "${specdir}/../../registry/parsers/openssl/x509-fields/testdata/dates-only.txt"
       - run:
           command: jz --parser openssl
@@ -587,7 +587,7 @@ scenarios:
       # The -text form of the same recipe. The jq of the page is left to
       # the reader here: what this pins is the JSON it reads.
       - fixture:
-          file: text.txt
+          path: text.txt
           from: "${specdir}/../../registry/parsers/openssl/x509-text/testdata/rsa-server.txt"
       - run:
           command: jz --parser openssl
@@ -605,7 +605,7 @@ scenarios:
   - name: "Check the type of an upload: file -i names the MIME type of each path"
     steps:
       - fixture:
-          file: mime.txt
+          path: mime.txt
           from: "${specdir}/../../registry/parsers/file/mime/testdata/file-5.46.txt"
       - run:
           command: >-
@@ -625,7 +625,7 @@ scenarios:
   - name: "Read the words out of an uploaded image: a confidence threshold picks the words"
     steps:
       - fixture:
-          file: ocr.txt
+          path: ocr.txt
           from: "${specdir}/../../registry/parsers/tesseract/tsv/testdata/invoice.txt"
       - run:
           command: >-
@@ -644,7 +644,7 @@ scenarios:
   - name: "Record what a backup run moved: the rsync --stats counts are numbers"
     steps:
       - fixture:
-          file: rsync.txt
+          path: rsync.txt
           from: "${specdir}/../../registry/parsers/rsync/stats/testdata/deletions.txt"
       - run:
           command: >-
@@ -675,7 +675,7 @@ scenarios:
   - name: "Read the explanation in a script: --explain=json is read with sed and jq"
     steps:
       - fixture:
-          file: df.txt
+          path: df.txt
           content: |
             Filesystem      Size  Used Avail Use% Mounted on
             /dev/nvme0n1p2  1.8T  1.6T  145G  92% /
@@ -743,7 +743,7 @@ scenarios:
   - name: "Add a parser of your own: a personal registry is tested and then read"
     steps:
       - fixture:
-          file: my-registry/parsers/mytool/status/parser.yaml
+          path: my-registry/parsers/mytool/status/parser.yaml
           content: |
             format: 1
             command: mytool
@@ -758,7 +758,7 @@ scenarios:
             fields:
               service: {required: true}
       - fixture:
-          file: my-registry/parsers/mytool/status/testdata/basic.txt
+          path: my-registry/parsers/mytool/status/testdata/basic.txt
           content: |
             SERVICE  STATE
             api      running

@@ -27,7 +27,7 @@ scenarios:
       # An empty file rather than an empty inline string: the point is
       # that jz reads zero bytes and refuses, whatever the shell does.
       - fixture:
-          file: empty.txt
+          path: empty.txt
           content: ""
       - run:
           command: jz --file empty.txt
@@ -68,7 +68,7 @@ scenarios:
   - name: records separated by NUL are refused by every line-based format
     steps:
       - fixture:
-          file: zero.txt
+          path: zero.txt
           base64: "MTAwNjQ0IDI5ODdmOTZmM2YwNzZlNGJlOTQxMTcyODgyNDFmMWE2ODAwZTM5OGEgMAlMSUNFTlNFADEwMDY0NCAyZjVmNDg1YWY3MGUxNmZkMDIwOGVlNjViNzE4ZjUzYTM4MjljZDgyIDAJZ28ubW9kAA=="
       - run:
           command: jz --file zero.txt
@@ -90,7 +90,7 @@ scenarios:
   - name: input that is not valid UTF-8 is refused before parsing
     steps:
       - fixture:
-          file: binary.bin
+          path: binary.bin
           base64: "/////gABAgP//w=="
       - run:
           command: jz
@@ -106,10 +106,10 @@ scenarios:
   - name: text the definition does not read is refused, not dropped
     steps:
       - fixture:
-          file: dig-reply.txt
+          path: dig-reply.txt
           from: "${specdir}/testdata/dig-reply.txt"
       - fixture:
-          file: dig-nxdomain.txt
+          path: dig-nxdomain.txt
           from: "${specdir}/testdata/dig-nxdomain.txt"
       - run:
           command: jz --file dig-reply.txt
@@ -121,7 +121,7 @@ scenarios:
               - { path: "$.replies[0].header.status", equals: NOERROR }
       # One run that asked two questions is two replies under one banner.
       - fixture:
-          file: dig-two.txt
+          path: dig-two.txt
           from: "${specdir}/testdata/dig-two-queries.txt"
       - run:
           command: jz --file dig-two.txt
@@ -155,7 +155,7 @@ scenarios:
   - name: input matching several parsers names them instead of choosing
     steps:
       - fixture:
-          file: reg/parsers/alpha/default/parser.yaml
+          path: reg/parsers/alpha/default/parser.yaml
           content: |
             format: 1
             command: alpha
@@ -163,7 +163,7 @@ scenarios:
             detect: {signature: {all: ['^SHARED']}}
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/beta/default/parser.yaml
+          path: reg/parsers/beta/default/parser.yaml
           content: |
             format: 1
             command: beta
@@ -199,7 +199,7 @@ scenarios:
   - name: several variants of one command are reported as variants
     steps:
       - fixture:
-          file: reg/parsers/twin/one/parser.yaml
+          path: reg/parsers/twin/one/parser.yaml
           content: |
             format: 1
             command: twin
@@ -207,7 +207,7 @@ scenarios:
             detect: {signature: {all: ['^SHARED']}}
             parse: {type: kv}
       - fixture:
-          file: reg/parsers/twin/two/parser.yaml
+          path: reg/parsers/twin/two/parser.yaml
           content: |
             format: 1
             command: twin
@@ -235,7 +235,7 @@ scenarios:
   - name: a variant that contradicts the input is refused, with no way around it
     steps:
       - fixture:
-          file: df-gnu.txt
+          path: df-gnu.txt
           from: "${specdir}/testdata/df-gnu.txt"
       - run:
           command: jz --parser df --variant bsd
@@ -256,7 +256,7 @@ scenarios:
   - name: naming lscpu reads its comma separated format with lscpu/parsable, not the label one
     steps:
       - fixture:
-          file: lscpu-parsable.txt
+          path: lscpu-parsable.txt
           from: "${specdir}/testdata/lscpu-parsable.txt"
       - run:
           command: jz --parser lscpu --explain
@@ -423,7 +423,7 @@ scenarios:
   - name: an aligned row the header does not place is refused, not read into the wrong columns
     steps:
       - fixture:
-          file: docker-ps.txt
+          path: docker-ps.txt
           from: "${specdir}/../../registry/parsers/docker/ps/testdata/docker-29-running.txt"
       - run:
           command: jz --parser table --variant aligned --file docker-ps.txt
@@ -452,7 +452,7 @@ scenarios:
   - name: an empty input ends differently depending on what was named
     steps:
       - fixture:
-          file: empty2.txt
+          path: empty2.txt
           content: ""
       - run:
           command: jz --file empty2.txt
@@ -499,7 +499,7 @@ scenarios:
       # Two files for an option that reads one: the first used to be
       # dropped without a word and the second converted at status 0.
       - fixture:
-          file: one.txt
+          path: one.txt
           content: "a=1\n"
       - run:
           command: jz --parser kv --variant equals -f one.txt --file one.txt
@@ -668,7 +668,7 @@ scenarios:
   - name: crontab assignments keep their place, and one read two ways is refused
     steps:
       - fixture:
-          file: crontab
+          path: crontab
           content: |
             SHELL=/bin/sh
             MAILTO=""
@@ -690,7 +690,7 @@ scenarios:
               - { path: "$[3].name", equals: CRON_TZ }
               - { path: "$[3].value", equals: Asia/Tokyo }
       - fixture:
-          file: crontab-empty
+          path: crontab-empty
           content: |
             MAILTO=
             0 1 * * * root /usr/local/bin/first
@@ -731,7 +731,7 @@ scenarios:
           stderr:
             contains: "jz: --yaml was removed"
       - fixture:
-          file: deploy.yaml
+          path: deploy.yaml
           content: |
             name: api
             replicas: 3

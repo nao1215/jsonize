@@ -62,7 +62,7 @@ the exact form of the command produce numbers.
 
    ```console
    $ make check      # fmt, vet, lint (six GOOS), test, race
-   $ make e2e        # needs atago: go install github.com/nao1215/atago@latest; see e2e/README.md
+   $ make e2e        # needs atago: go install github.com/nao1215/atago@v0.31.0; see e2e/README.md
    $ make fuzz FUZZTIME=5s
    ```
 

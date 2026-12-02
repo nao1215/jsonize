@@ -6,7 +6,7 @@ suite:
   # and which relays its input, so the csv a command prints is the fixture.
   setup:
     - fixture:
-        file: bin/.keep
+        path: bin/.keep
         content: ""
     - run:
         command: e2ehelper as standin ${suitedir}/bin
@@ -21,7 +21,7 @@ scenarios:
   - name: a csv or a tsv file is read as one object per row with keys from its header
     steps:
       - fixture:
-          file: users.csv
+          path: users.csv
           content: |
             id,name,note
             1,alice,
@@ -35,7 +35,7 @@ scenarios:
             equals: |
               [{"id":"1","name":"alice","note":""},{"id":"2","name":"bob, jr","note":"said \"hi\""}]
       - fixture:
-          file: SCORES.TSV
+          path: SCORES.TSV
           content: "name\tscore\ncarol\t9\n"
       - run:
           command: jz --file ${workdir}/SCORES.TSV
@@ -46,7 +46,7 @@ scenarios:
               [{"name":"carol","score":"9"}]
       # A file without a header line takes its names from --columns.
       - fixture:
-          file: rows.csv
+          path: rows.csv
           content: |
             1,alice
             2,bob
@@ -64,7 +64,7 @@ scenarios:
   - name: a csv keeps an escape sequence and a record of spaces in its values, whichever way it is read
     steps:
       - fixture:
-          file: colours.csv
+          path: colours.csv
           content: "name,code\n\x1b[31mred\x1b[0m,007\n   ,1\n"
       - run:
           command: jz --file ${workdir}/colours.csv
@@ -100,7 +100,7 @@ scenarios:
       XDG_CONFIG_HOME: "${workdir}/xdg"
     steps:
       - fixture:
-          file: xdg/jsonize/registry/parsers/csv/comma/parser.yaml
+          path: xdg/jsonize/registry/parsers/csv/comma/parser.yaml
           content: |
             format: 1
             command: csv
@@ -111,7 +111,7 @@ scenarios:
             fields:
               code: {type: int}
       - fixture:
-          file: codes.csv
+          path: codes.csv
           content: "name,code\nx,007\n"
       - run:
           command: jz --file ${workdir}/codes.csv
@@ -147,7 +147,7 @@ scenarios:
   - name: json keeps its key order and its number literals, and yaml is typed by the core schema
     steps:
       - fixture:
-          file: release.json
+          path: release.json
           content: |
             {"version": "0.2.0", "id": 12345678901234567890, "ratio": 2.50, "assets": []}
       - run:
@@ -158,7 +158,7 @@ scenarios:
             equals: |
               {"version":"0.2.0","id":12345678901234567890,"ratio":2.50,"assets":[]}
       - fixture:
-          file: deploy.yml
+          path: deploy.yml
           content: |
             name: api
             replicas: 3
@@ -179,7 +179,7 @@ scenarios:
   - name: json lines and ltsv are lists of records, streamed with --stream, and a compressed file is read through its compression
     steps:
       - fixture:
-          file: events.jsonl.gz
+          path: events.jsonl.gz
           from: "${specdir}/testdata/events.jsonl.gz"
       - run:
           command: jz --file ${workdir}/events.jsonl.gz
@@ -197,7 +197,7 @@ scenarios:
               {"msg":"started"}
               {"msg":"slow"}
       - fixture:
-          file: access.ltsv.bz2
+          path: access.ltsv.bz2
           from: "${specdir}/testdata/access.ltsv.bz2"
       - run:
           command: jz --file ${workdir}/access.ltsv.bz2
@@ -272,7 +272,7 @@ scenarios:
               {"a":"2"}
       # The extension gives way to the format the caller names.
       - fixture:
-          file: export.json
+          path: export.json
           content: "k:v\n"
       - run:
           command: jz --file ${workdir}/export.json --format ltsv --explain=json
@@ -287,7 +287,7 @@ scenarios:
   - name: a data file the format does not allow is refused with the line, and no JSON
     steps:
       - fixture:
-          file: broken.json
+          path: broken.json
           content: |
             {
               "a": 1,
@@ -301,7 +301,7 @@ scenarios:
           stderr:
             contains: 'jz: json: line 3: the key "a" is given twice in one object'
       - fixture:
-          file: bad.ltsv
+          path: bad.ltsv
           content: "host:a\tno label here\n"
       - run:
           command: jz --file ${workdir}/bad.ltsv
@@ -311,7 +311,7 @@ scenarios:
           stderr:
             contains: "jz: ltsv: line 1: field 2 has no label"
       - fixture:
-          file: numbers.yaml
+          path: numbers.yaml
           content: "ok: 1\nbad: .inf\n"
       - run:
           command: jz --file ${workdir}/numbers.yaml
@@ -365,7 +365,7 @@ scenarios:
           stderr:
             contains: "jz: ltsv: line 2: field 1 has no label"
       - fixture:
-          file: not-gzip.json.gz
+          path: not-gzip.json.gz
           from: "${specdir}/testdata/not-gzip.json.gz"
       - run:
           command: jz --file ${workdir}/not-gzip.json.gz
@@ -378,7 +378,7 @@ scenarios:
       # the whole-document reading ends with. The checksum of this one
       # does not match, and nothing has been written when it is found.
       - fixture:
-          file: broken.txt.gz
+          path: broken.txt.gz
           base64: "H4sIAAAAAAAC/6vgAgAfCOpHAgAAAA=="
       - run:
           command: jz --file ${workdir}/broken.txt.gz
@@ -484,7 +484,7 @@ scenarios:
           stdout:
             equals: "[]\n"
       - fixture:
-          file: found.bin
+          path: found.bin
           base64: "Li9hIGIALi9jCmQAAA=="
       - run:
           command: jz --format nul --file ${workdir}/found.bin
@@ -493,7 +493,7 @@ scenarios:
           stdout:
             equals: "[\"./a b\",\"./c\\nd\",\"\"]\n"
       - fixture:
-          file: last.bin
+          path: last.bin
           base64: "eABBAA=="
       - run:
           command: jz --format nul --stream --file ${workdir}/last.bin
@@ -517,7 +517,7 @@ scenarios:
   - name: lines and nul records are written as their separators arrive
     steps:
       - fixture:
-          file: lines.feed
+          path: lines.feed
           content: |
             send first\r\n
             expect 1
@@ -543,7 +543,7 @@ scenarios:
               "last"
               status=0
       - fixture:
-          file: zero-records.feed
+          path: zero-records.feed
           content: |
             send a b\x00
             expect 1
@@ -568,7 +568,7 @@ scenarios:
   - name: text that is not UTF-8 is refused with its line or record, and a stream keeps what it wrote
     steps:
       - fixture:
-          file: latin1.txt
+          path: latin1.txt
           base64: "b2sKY2Fm6QoK"
       - run:
           command: jz --format lines --file ${workdir}/latin1.txt
@@ -585,7 +585,7 @@ scenarios:
           stderr:
             contains: "jz: text: line 2: the text is not valid UTF-8"
       - fixture:
-          file: latin1.bin
+          path: latin1.bin
           base64: "b2sAY2Fm6QA="
       - run:
           command: jz --format nul --stream --file ${workdir}/latin1.bin
@@ -605,7 +605,7 @@ scenarios:
   - name: text that names no character is refused rather than replaced
     steps:
       - fixture:
-          file: half.json
+          path: half.json
           content: '{"name":"\ud800"}'
       - run:
           command: jz --file ${workdir}/half.json
@@ -615,7 +615,7 @@ scenarios:
           stderr:
             contains: 'jz: json: line 1: the escape \ud800 is half of a surrogate pair and names no character'
       - fixture:
-          file: pair.json
+          path: pair.json
           content: '{"name":"\ud83d\ude00","kept":"\ufffd"}'
       - run:
           command: jz --file ${workdir}/pair.json
@@ -626,7 +626,7 @@ scenarios:
               - { path: "$.name", equals: "\U0001F600" }
               - { path: "$.kept", equals: "\uFFFD" }
       - fixture:
-          file: control.yaml
+          path: control.yaml
           base64: "a2V5OiBhYgBjZAo="
       - run:
           command: jz --file ${workdir}/control.yaml
@@ -636,7 +636,7 @@ scenarios:
           stderr:
             contains: "jz: yaml: line 1: the character U+0000 is not allowed in YAML text"
       - fixture:
-          file: escaped.yaml
+          path: escaped.yaml
           content: |
             key: "ab\0cd"
       - run:
@@ -653,7 +653,7 @@ scenarios:
   - name: --type converts the columns it names and leaves the rest as text
     steps:
       - fixture:
-          file: sales.csv
+          path: sales.csv
           content: |
             sku,units,price,in_stock
             007,12,1.50,yes
