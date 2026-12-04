@@ -71,7 +71,7 @@ line of standard input. Nothing is guessed from a value.
 go install github.com/nao1215/jsonize/cmd/jz@latest
 ```
 
-Homebrew, release archives, Linux packages and shell completion are on
+Homebrew, Scoop, release archives, Linux packages and shell completion are on
 the [install page](install/).
 
 ## Where to go

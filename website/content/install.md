@@ -31,6 +31,18 @@ macOS and Linux:
 brew install --cask nao1215/tap/jsonize
 ```
 
+On Windows, the `jsonize` manifest in the
+[nao1215 Scoop bucket](https://github.com/nao1215/scoop-bucket) installs
+`jz` from the release archive:
+
+```sh
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```sh
+scoop install jsonize
+```
+
 ## From a release archive
 
 [GitHub Releases](https://github.com/nao1215/jsonize/releases) has
