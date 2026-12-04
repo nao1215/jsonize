@@ -69,6 +69,16 @@ Homebrew, on macOS and Linux, for releases after v0.1.0:
 $ brew install --cask nao1215/tap/jsonize
 ```
 
+Scoop, on Windows:
+
+```console
+$ scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```console
+$ scoop install jsonize
+```
+
 [GitHub Releases](https://github.com/nao1215/jsonize/releases) has
 archives for Linux, macOS and Windows (amd64 and arm64), and `.deb`,
 `.rpm` and `.apk` packages for Linux. See the
