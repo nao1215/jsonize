@@ -333,6 +333,7 @@ scenarios:
           env:
             JSONIZE_REGISTRY_PATH: "${workdir}/reg"
       - assert:
+          exit_code: 4
           stderr:
             contains: must live at parsers/df/bsd/parser.yaml
       - assert:
