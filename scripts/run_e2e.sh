@@ -23,7 +23,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
 if ! command -v atago >/dev/null 2>&1; then
-  echo "atago is not installed: go install github.com/nao1215/atago@v0.31.0" >&2
+  echo "atago is not installed: go install github.com/nao1215/atago@latest" >&2
   exit 127
 fi
 
