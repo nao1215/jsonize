@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Building from source now needs Go 1.26.12 or later (was 1.26.11). Go 1.26.12 fixes the `net/http` advisory GO-2026-7052, which govulncheck finds reachable from jsonize on the earlier patch.
 - Mutation testing runs gomagi instead of gremlins. The packages that compute are mutated whole on every pull request that changes Go code, not only weekly; the run takes about 35 seconds.
 
 ## [0.10.0]

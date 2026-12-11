@@ -1,3 +1,3 @@
 module github.com/nao1215/jsonize
 
-go 1.26.11
+go 1.26.12
