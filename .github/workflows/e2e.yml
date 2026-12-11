@@ -28,6 +28,11 @@ jobs:
         # Keep the real-command suite on the known coreutils/OS baseline.
         os: [ubuntu-24.04, macos-latest, windows-latest, windows-2022]
     runs-on: ${{ matrix.os }}
+    # A Go runtime bug (golang/go#82978) makes jz crash on Windows now
+    # and then with "exception dispatched below goroutine stack bottom".
+    # Until a Go release has the fix, a Windows failure shows on the job
+    # but does not fail the workflow. Remove this then; see #190.
+    continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
