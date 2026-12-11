@@ -195,7 +195,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/release"
-          unzip -q archives/jsonize_*_windows_${{ matrix.arch }}.zip -d "$RUNNER_TEMP/release"
+          # The bsdtar Windows ships reads zip; Git's bash on the
+          # windows-2025-vs2026 image (windows-latest) has no unzip.
+          "$SYSTEMROOT/System32/tar.exe" -xf archives/jsonize_*_windows_${{ matrix.arch }}.zip -C "$RUNNER_TEMP/release"
           # Git's bash on Windows has no /dev/stderr to tee to.
           version="$("$RUNNER_TEMP/release/jz.exe" version)"
           echo "$version"
