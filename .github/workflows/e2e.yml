@@ -87,6 +87,10 @@ jobs:
           GOOS=freebsd GOARCH=amd64 go build -o "${GITHUB_WORKSPACE}/bin/atago" github.com/nao1215/atago
       - uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
+          # The FreeBSD scenarios run zfs and zpool, which need a ZFS root.
+          # Since freebsd-vm 1.6.0 the plain 15.x images boot from UFS and
+          # cannot load zfs.ko; the -zfs image keeps the layout 1.5.9 used.
+          release: "15.1-zfs"
           copyback: false
           # bash for the runner script, go for the jz and the helper the
           # scenarios build, and the two commands the required scenarios
