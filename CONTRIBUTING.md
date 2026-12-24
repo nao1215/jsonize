@@ -95,3 +95,7 @@ Tag `vX.Y.Z` on `main`. GoReleaser builds the binaries for Linux, macOS
 and Windows and publishes them to the GitHub release with build
 provenance attested. The registry ships inside the binary, so a release
 is the unit that carries both the code and the definitions.
+
+## AI assistants
+
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
